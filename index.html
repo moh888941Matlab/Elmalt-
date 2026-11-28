@@ -1890,3 +1890,333 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#050816;overflow-
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الجبر | الصف الثالث الإعدادي | ترم أول | نموذج وزارة</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a}
+header{background:linear-gradient(135deg,#0b3d91,#0ea5e9);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:24px} header p{margin:8px 0 0;opacity:.95}
+.wrap{max-width:900px;margin:18px auto;padding:0 14px 30px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.08);margin-bottom:14px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.badge{background:#e0f2fe;color:#075985;padding:7px 12px;border-radius:999px;font-weight:700}
+input[type=text]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.q{margin-bottom:16px}
+.q-head{display:flex;gap:10px;align-items:start}
+.num{background:#0b3d91;color:#fff;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.q-text{font-size:19px;font-weight:700;line-height:1.8}
+.math{direction:ltr;display:inline-block;unicode-bidi:isolate;font-family:'Times New Roman',serif;font-size:20px;background:#f8fafc;padding:2px 8px;border-radius:6px}
+.opts{margin-top:12px;display:grid;gap:10px}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid #e2e8f0;border-radius:12px;padding:12px;cursor:pointer;font-size:18px}
+.opt:hover{border-color:#0ea5e9;background:#f0f9ff}
+.opt input{width:20px;height:20px;accent-color:#0b3d91}
+.opt b{direction:ltr;display:inline-block;font-family:'Times New Roman',serif;font-size:19px}
+button{border:0;border-radius:12px;padding:14px 22px;font-size:18px;font-weight:800;cursor:pointer}
+.btn-main{background:#0b3d91;color:#fff;width:100%}
+.btn-gold{background:#f59e0b;color:#111;width:100%}
+.result{display:none;text-align:center}
+.score{font-size:42px;font-weight:900;color:#0b3d91}
+.stars{font-size:34px;letter-spacing:6px}
+.correct{border-color:#16a34a!important;background:#f0fdf4!important}
+.wrong{border-color:#dc2626!important;background:#fef2f2!important}
+.explain{background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:10px;margin-top:10px;line-height:1.7}
+.hidden{display:none}
+.timer{position:sticky;top:10px;z-index:10;background:#111827;color:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:800}
+
+</style>
+</head>
+<body>
+<header>
+<h1>اختبار الجبر - الصف الثالث الإعدادي</h1>
+<p>الفصل الدراسي الأول | نموذج محاكاة لاختبار الوزارة | شامل كل المنهج</p>
+</header>
+<div class="wrap">
+<div class="timer" id="timer">الوقت المتبقي: 40 : 00</div>
+<div class="card">
+<div class="meta"><span class="badge">⏱ الزمن: 40 دقيقة</span><span class="badge">✍️ 20 سؤال اختيار من متعدد</span><span class="badge">⭐ الدرجة: 20</span></div>
+<p style="line-height:1.8">اكتب اسمك، ثم أجب عن جميع الأسئلة. اختر إجابة واحدة لكل سؤال. بعد التسليم ستظهر درجتك والإجابات الصحيحة والشرح.</p>
+<input type="text" id="studentName" placeholder="اكتب اسم الطالب هنا...">
+</div>
+<div id="questions"></div>
+<div class="card"><button class="btn-main" onclick="submitExam()">تسليم الاختبار وعرض النتيجة ✅</button>
+<p style="text-align:center;color:#64748b">أكاديمية الملط | رياضيات</p></div>
+<div class="card result" id="result"></div>
+</div>
+<script>
+const questions=[
+{q:"إذا كان <span class=math>X = {1,2}</span> ، <span class=math>Y = {a,b}</span> فإن عدد عناصر <span class=math>X × Y</span> يساوي:",o:["2","3","4","6"],a:2,ex:"عدد العناصر = 2 × 2 = 4"},
+{q:"إذا كان <span class=math>n(A)=3</span> ، <span class=math>n(B)=4</span> فإن <span class=math>n(A × B)</span> يساوي:",o:["7","12","16","1"],a:1,ex:"3 × 4 = 12"},
+{q:"العلاقة التي تمثل دالة من <span class=math>{(1,2),(2,3),(1,4)}</span> هي:",o:["ليست دالة","دالة","دالة ثابتة","دالة تربيعية"],a:0,ex:"العنصر 1 ظهر مرتين بقيمتين مختلفتين، إذن ليست دالة."},
+{q:"مجال الدالة <span class=math>f(x)=x+2</span> حيث <span class=math>x ∈ {1,2,3}</span> هو:",o:["{3,4,5}","{1,2,3}","{2,3,4}","{0,1,2}"],a:1,ex:"المجال هو مجموعة قيم x المعطاة."},
+{q:"إذا كانت <span class=math>f(x)=2x-1</span> فإن <span class=math>f(3)</span> يساوي:",o:["5","6","4","7"],a:0,ex:"f(3)=2×3-1=5"},
+{q:"إذا كانت <span class=math>f(x)=x²</span> فإن <span class=math>f(-2)</span> يساوي:",o:["-4","4","2","-2"],a:1,ex:"(-2)² = 4"},
+{q:"مجموعة أصفار الدالة <span class=math>f(x)=x-5</span> هي:",o:["{0}","{5}","{-5}","{1}"],a:1,ex:"x-5=0 ⇒ x=5"},
+{q:"مجموعة أصفار الدالة <span class=math>f(x)=x²-9</span> هي:",o:["{3}","{-3}","{3,-3}","{9}"],a:2,ex:"x²=9 ⇒ x=3 أو x=-3"},
+{q:"مجموعة أصفار الدالة <span class=math>f(x)=x²-5x+6</span> هي:",o:["{2,3}","{1,6}","{-2,-3}","{2,-3}"],a:0,ex:"(x-2)(x-3)=0 ⇒ x=2 أو 3"},
+{q:"إذا كانت مجموعة أصفار <span class=math>f(x)=x²+bx+8</span> هي <span class=math>{2,4}</span> فإن <span class=math>b</span> تساوي:",o:["6","-6","8","-8"],a:1,ex:"مجموع الجذرين = -b ⇒ 6=-b ⇒ b=-6"},
+{q:"الدالة <span class=math>f(x)=x²-4x+3</span> هي دالة:",o:["خطية","تربيعية","ثابتة","كسرية"],a:1,ex:"أعلى أس لـ x هو 2"},
+{q:"رأس منحنى الدالة <span class=math>f(x)=x²-2x+1</span> عند:",o:["(1,0)","(0,1)","(-1,0)","(1,1)"],a:0,ex:"f(x)=(x-1)² ⇒ الرأس (1,0)"},
+{q:"معادلة محور تماثل منحنى <span class=math>f(x)=x²-4x</span> هي:",o:["x=0","x=2","x=4","x=-2"],a:1,ex:"x = -b/2a = 4/2 = 2"},
+{q:"القيمة الصغرى للدالة <span class=math>f(x)=x²+2x+2</span> هي:",o:["0","1","2","-1"],a:1,ex:"f(x)=(x+1)²+1 ⇒ الصغرى = 1"},
+{q:"إذا كان <span class=math>f(x)=3x+2</span> ، <span class=math>g(x)=x-1</span> فإن <span class=math>(f+g)(2)</span> يساوي:",o:["9","8","10","7"],a:0,ex:"f(2)=8 ، g(2)=1 ⇒ المجموع = 9"},
+{q:"ناتج <span class=math>(x+2)(x-3)</span> يساوي:",o:["x²-x-6","x²+x-6","x²-5x-6","x²+5x+6"],a:0,ex:"x²-3x+2x-6 = x²-x-6"},
+{q:"إذا كان <span class=math>x²=16</span> فإن <span class=math>x</span> تساوي:",o:["4 فقط","-4 فقط","4 أو -4","16"],a:2,ex:"الجذر التربيعي له قيمتان."},
+{q:"حاصل ضرب جذري المعادلة <span class=math>x²-5x+6=0</span> يساوي:",o:["5","6","-5","-6"],a:1,ex:"حاصل الضرب = c/a = 6"},
+{q:"مجموع جذري المعادلة <span class=math>x²+3x-4=0</span> يساوي:",o:["3","-3","4","-4"],a:1,ex:"المجموع = -b/a = -3"},
+{q:"إذا كانت الدالة <span class=math>f(x)=ax²</span> تمر بالنقطة <span class=math>(2,8)</span> فإن <span class=math>a</span> تساوي:",o:["1","2","4","8"],a:1,ex:"8 = a×4 ⇒ a=2"}
+];
+let container=document.getElementById('questions');
+questions.forEach((item,i)=>{
+ let div=document.createElement('div'); div.className='card q';
+ div.innerHTML=`<div class="q-head"><div class="num">${i+1}</div><div class="q-text">${item.q}</div></div><div class="opts">`+item.o.map((op,j)=>`<label class="opt" id="opt-${i}-${j}"><input type="radio" name="q${i}" value="${j}"><b>${op}</b></label>`).join('')+`</div><div class="explain hidden" id="ex-${i}">💡 ${item.ex}</div>`;
+ container.appendChild(div);
+});
+let time=40*60; let timerEl=document.getElementById('timer');
+let iv=setInterval(()=>{time--; let m=Math.floor(time/60), s=time%60; timerEl.textContent=`الوقت المتبقي: ${m} : ${String(s).padStart(2,'0')}`; if(time<=0){clearInterval(iv); submitExam();}},1000);
+function submitExam(){
+ let score=0; let unanswered=0;
+ window.lastAnswers=[];
+ questions.forEach((item,i)=>{
+   let sel=document.querySelector(`input[name="q${i}"]:checked`);
+   if(!sel) unanswered++;
+   else if(parseInt(sel.value)===item.a) score++;
+   let tmp=document.createElement('div'); tmp.innerHTML=item.q; let qText=tmp.innerText.trim();
+   window.lastAnswers.push({q:qText, student: sel? item.o[parseInt(sel.value)] : 'لم يجب', correct: item.o[item.a], ok: !!(sel && parseInt(sel.value)===item.a)});
+   item.o.forEach((op,j)=>{ let el=document.getElementById(`opt-${i}-${j}`); if(j===item.a) el.classList.add('correct'); else if(sel && parseInt(sel.value)===j) el.classList.add('wrong'); });
+   document.getElementById(`ex-${i}`).classList.remove('hidden');
+ });
+ window.lastScore=score; window.lastUnanswered=unanswered;
+ let name=document.getElementById('studentName').value||'طالب';
+ let stars='⭐'.repeat(Math.max(1,Math.round(score/4)));
+ let res=document.getElementById('result'); res.style.display='block';
+ res.innerHTML=`<h2>نتيجة ${name}</h2><div class="score">${score} / 20</div><div class="stars">${stars}</div><p style="font-size:20px;font-weight:700">${score>=17?'ممتاز 👏':score>=14?'جيد جدًا 👍':score>=10?'جيد، محتاج مراجعة بسيطة':'محتاج مذاكرة ومراجعة مع المستر'}</p><p>عدد الأسئلة غير المجاب عنها: ${unanswered}</p><button class="btn-gold" onclick="writeResult()">كتابة النتيجة ✍️</button><div id="writtenResult" style="display:none;margin-top:14px;background:#f8fafc;border:2px dashed #0b3d91;border-radius:12px;padding:14px;text-align:right;line-height:2.1;font-size:18px"></div><button id="copyBtn" style="display:none;margin-top:10px" class="btn-main" onclick="copyResult()">نسخ النتيجة 📋</button>`;
+ window.scrollTo({top:res.offsetTop-20,behavior:'smooth'});
+}
+function writeResult(){
+ let name=document.getElementById('studentName').value||'طالب';
+ let s=window.lastScore||0;
+ let grade=s>=17?'ممتاز':s>=14?'جيد جدًا':s>=10?'جيد':'محتاج مراجعة';
+ let today=new Date().toLocaleDateString('ar-EG');
+ let txt='أكاديمية الملط - رياضيات<br>اختبار الجبر - الصف الثالث الإعدادي - ترم أول<br>اسم الطالب: '+name+'<br>التاريخ: '+today+'<br>النتيجة: '+s+' من 20<br>التقدير: '+grade+'<br>النسبة: '+Math.round(s/20*100)+'%<br><hr><b>تفاصيل الأسئلة:</b><br>';
+ (window.lastAnswers||[]).forEach((it,i)=>{
+   txt+='<br><b>السؤال '+(i+1)+':</b> '+it.q+'<br>';
+   if(it.ok){ txt+='النتيجة: ✅ صحيح<br>إجابتك: '+it.student+'<br>'; }
+   else if(it.student==='لم يجب'){ txt+='النتيجة: ❌ خطأ - لم يجب<br>الجواب الصحيح: '+it.correct+'<br>'; }
+   else { txt+='النتيجة: ❌ خطأ<br>إجابتك: '+it.student+'<br>الجواب الصحيح: '+it.correct+'<br>'; }
+ });
+ let box=document.getElementById('writtenResult');
+ box.innerHTML=txt; box.style.display='block';
+ document.getElementById('copyBtn').style.display='block';
+}
+function copyResult(){
+ let txt=document.getElementById('writtenResult').innerText;
+ if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ النتيجة ✅')); }
+ else { alert(txt); }
+}
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الجبر - محافظة الشرقية 2025 | أكاديمية الملط</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Tahoma,Arial;background:#f1f5f9;color:#0f172a}
+header{background:linear-gradient(135deg,#0f766e,#0ea5e9);color:#fff;padding:26px 16px;text-align:center}
+header h1{margin:0 0 6px;font-size:28px} header p{margin:4px 0;opacity:.95}
+.wrap{max-width:900px;margin:18px auto;padding:0 12px 30px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.07);border:1px solid #e2e8f0}
+h2{margin:0 0 12px;color:#0f766e;font-size:20px}
+.q{border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:12px 0;background:#fbfdff}
+.q b.num{color:#0ea5e9}
+.math{direction:ltr;display:inline-block;unicode-bidi:isolate;font-family:Arial;font-weight:700;background:#eef6ff;padding:2px 8px;border-radius:8px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #cbd5e1;padding:11px 12px;border-radius:10px;cursor:pointer}
+.opt input{accent-color:#0ea5e9;width:18px;height:18px}
+.opt.selected{border-color:#0ea5e9;background:#e0f2fe}
+.opt.correct{border-color:#16a34a!important;background:#dcfce7!important}
+.opt.wrong{border-color:#dc2626!important;background:#fee2e2!important}
+input.txt{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:16px;direction:ltr;text-align:left}
+.result{margin-top:8px;padding:10px;border-radius:10px;display:none;font-weight:700}
+.result.ok{background:#dcfce7;color:#166534} .result.bad{background:#fee2e2;color:#991b1b}
+#scoreBox{display:none;background:#0f172a;color:#fff;border-radius:16px;padding:20px;text-align:center}
+#scoreBox h2{color:#facc15} .big{font-size:42px;font-weight:900}
+button{border:0;cursor:pointer;padding:14px 18px;border-radius:12px;font-weight:800;font-size:17px}
+.btn-main{background:#0ea5e9;color:#fff;width:100%} .btn-ghost{background:#fff;border:1.5px solid #cbd5e1;width:100%;margin-top:10px}
+footer{text-align:center;color:#64748b;padding:10px} .badge{display:inline-block;background:#facc15;color:#111;padding:4px 12px;border-radius:20px;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">أكاديمية الملط - Al-Malt Academy</div>
+<h1>امتحان الجبر - محافظة الشرقية 2025</h1>
+<p>الصف الثالث الإعدادي - الفصل الدراسي الأول | الزمن: ساعتان | الدرجة: 30</p>
+<p>اكتب اسمك وابدأ الامتحان - ستظهر نتيجتك كتابةً في نفس الصفحة</p>
+</header>
+<div class="wrap">
+<div class="card">
+<label><b>اسم الطالب:</b></label>
+<input id="studentName" class="txt" style="direction:rtl;text-align:right" placeholder="اكتب اسمك هنا">
+</div>
+
+<div id="scoreBox">
+<h2>🎉 النتيجة النهائية</h2>
+<div>الطالب / الطالبة: <span id="showName"></span></div>
+<div class="big"><span id="finalScore"></span> / 30</div>
+<div id="finalMsg"></div>
+<p>مع تحياتي - أكاديمية الملط ❤️<br>أ / محمد عبد المنعم الملط - معلم خبير الرياضيات</p>
+<button class="btn-ghost" onclick="location.reload()">امتحان جديد</button>
+</div>
+
+<div class="card"><h2>السؤال الأول: اختر الإجابة الصحيحة</h2><div id="sec1"></div></div>
+<div class="card"><h2>السؤال الثاني: أكمل (اكتب الإجابة)</h2><div id="sec2"></div></div>
+
+<div class="card"><h2>السؤال الثالث والرابع والخامس: أسئلة مقالية - الحل النموذجي</h2>
+<p>حل في ورقتك ثم اضغط على زر إظهار الحل للمقارنة. هذه الأسئلة للتدريب ولا تدخل في درجة الاختيارات.</p>
+<div class="q"><b>السؤال الثالث (أ)</b> إذا كانت <span class="math">X = {1,2} , Y = {3,4,5}</span> أوجد <span class="math">X x Y</span><br><button onclick="this.nextElementSibling.style.display='block'">إظهار الحل</button><div style="display:none;background:#f0fdf4;padding:10px;border-radius:8px;margin-top:8px"><span class="math">X x Y = {(1,3),(1,4),(1,5),(2,3),(2,4),(2,5)}</span></div></div>
+<div class="q"><b>السؤال الثالث (ب)</b> إذا كانت <span class="math">f(x)=x^2+2x-3</span> أوجد <span class="math">f(0), f(1), f(-2)</span><br><button onclick="this.nextElementSibling.style.display='block'">إظهار الحل</button><div style="display:none;background:#f0fdf4;padding:10px;border-radius:8px;margin-top:8px"><span class="math">f(0)=-3 , f(1)=0 , f(-2)=-3</span></div></div>
+<div class="q"><b>السؤال الرابع (أ)</b> إذا كان <span class="math">x : y = 3 : 4</span> وكان <span class="math">x+y=21</span> أوجد x , y<br><button onclick="this.nextElementSibling.style.display='block'">إظهار الحل</button><div style="display:none;background:#f0fdf4;padding:10px;border-radius:8px;margin-top:8px"><span class="math">x=9 , y=12</span></div></div>
+<div class="q"><b>السؤال الرابع (ب)</b> حل في <span class="math">R x R</span> : <span class="math">x+2y=8 , 2x-y=1</span><br><button onclick="this.nextElementSibling.style.display='block'">إظهار الحل</button><div style="display:none;background:#f0fdf4;padding:10px;border-radius:8px;margin-top:8px"><span class="math">(x,y) = (2,3)</span></div></div>
+<div class="q"><b>السؤال الخامس (أ)</b> إذا كانت <span class="math">f(x)=ax+3</span> وكان <span class="math">f(2)=9</span> أوجد a ثم <span class="math">f(-1)</span><br><button onclick="this.nextElementSibling.style.display='block'">إظهار الحل</button><div style="display:none;background:#f0fdf4;padding:10px;border-radius:8px;margin-top:8px"><span class="math">a=3 , f(-1)=0</span></div></div>
+<div class="q"><b>السؤال الخامس (ب)</b> 4 كراسات + 3 أقلام = 38 ، 2 كراسة + 5 أقلام = 32<br><button onclick="this.nextElementSibling.style.display='block'">إظهار الحل</button><div style="display:none;background:#f0fdf4;padding:10px;border-radius:8px;margin-top:8px"><span class="math">الكراسة = 8 جنيه ، القلم = 2 جنيه</span></div></div>
+</div>
+
+<button class="btn-main" onclick="checkExam()">إظهار النتيجة كتابةً ✅</button>
+<div class="card" id="reviewBox" style="display:none"><h2>مراجعة إجاباتك - اختيارك والاختيار الصحيح</h2><div id="review"></div></div>
+<footer>مع تحياتي - أكاديمية الملط | أ / محمد عبد المنعم الملط</footer>
+</div>
+<script>
+const Q1=[
+{q:"إذا كان <span class='math'>(2x, 8) = (6, y)</span> فإن <span class='math'>x + y = ....</span>",opts:["11","10","9","14"],ans:0},
+{q:"إذا كانت <span class='math'>f(x) = 3x - 2</span> فإن <span class='math'>f(-1) = ....</span>",opts:["-5","5","1","-1"],ans:0},
+{q:"إذا كان <span class='math'>n(X)=4 , n(X x Y)=12</span> فإن <span class='math'>n(Y)=....</span>",opts:["3","4","8","48"],ans:0},
+{q:"الوسط المتناسب بين 3 ، 12 هو ....",opts:["6","7.5","9","15"],ans:0},
+{q:"إذا كان <span class='math'>a : 5 = 6 : 10</span> فإن <span class='math'>a = ....</span>",opts:["2","3","4","30"],ans:1},
+{q:"إذا كانت <span class='math'>f</span> دالة ثابتة ، <span class='math'>f(10)=4</span> فإن <span class='math'>f(3)=....</span>",opts:["3","10","4","7"],ans:2},
+];
+const Q2=[
+{q:"إذا كان <span class='math'>X={2,3} , Y={5}</span> فإن <span class='math'>X x Y = ....</span>",ans:"{(2,5),(3,5)}",hint:"اكتبها هكذا: {(2,5),(3,5)}"},
+{q:"إذا كانت النقطة <span class='math'>(2,7)</span> تحقق <span class='math'>f(x)=2x+k</span> فإن <span class='math'>k=....</span>",ans:"3",hint:"الإجابة: 3"},
+{q:"إذا كان <span class='math'>x/4 = 3/2</span> فإن <span class='math'>x=....</span>",ans:"6",hint:"الإجابة: 6"},
+{q:"إذا كان <span class='math'>a,6,9,b</span> متناسبة فإن <span class='math'>a x b = ....</span>",ans:"54",hint:"الإجابة: 54"},
+{q:"مجال الدالة <span class='math'>f(x)=1/(x-2)</span> هو <span class='math'>R - {....}</span>",ans:"2",hint:"الإجابة: 2"},
+];
+let s1=document.getElementById('sec1'), s2=document.getElementById('sec2');
+Q1.forEach((item,i)=>{
+ let d=document.createElement('div'); d.className='q'; d.innerHTML=`<b class="num">${i+1})</b> ${item.q}<div class="opts"></div><div class="result" id="r1-${i}"></div>`;
+ let o=d.querySelector('.opts');
+ item.opts.forEach((op,j)=>{
+  let l=document.createElement('label'); l.className='opt'; l.innerHTML=`<input type="radio" name="q1-${i}" value="${j}"><span class="math">${op}</span>`;
+  l.querySelector('input').onchange=()=>{d.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected')); l.classList.add('selected')};
+  o.appendChild(l);
+ });
+ s1.appendChild(d);
+});
+Q2.forEach((item,i)=>{
+ let d=document.createElement('div'); d.className='q'; d.innerHTML=`<b class="num">${i+1})</b> ${item.q}<br><input class="txt" id="q2-${i}" placeholder="${item.hint}"><div class="result" id="r2-${i}"></div>`;
+ s2.appendChild(d);
+});
+function norm(s){return s.replace(/\s/g,'').replace(/[{()}]/g,'').replace(/،/g,',')}
+function checkExam(){
+ let score=0, reviewHTML='';
+ Q1.forEach((item,i)=>{
+  let sel=document.querySelector(`input[name="q1-${i}"]:checked`);
+  let student = sel? item.opts[+sel.value] : "لم تجب";
+  let correct = item.opts[item.ans];
+  let isOk = sel && +sel.value===item.ans;
+  if(isOk) score+=2;
+  // color options
+  let box=document.querySelectorAll('#sec1 .q')[i];
+  box.querySelectorAll('.opt').forEach((el,idx)=>{ if(idx===item.ans) el.classList.add('correct'); if(sel && +sel.value===idx && !isOk) el.classList.add('wrong'); });
+  let res=document.getElementById(`r1-${i}`); res.style.display='block';
+  res.className='result '+(isOk?'ok':'bad');
+  res.innerHTML = isOk ? `✅ إجابة صحيحة - اختيارك: ${student} = الاختيار الصحيح` : `❌ إجابة خاطئة - اختيارك: ${student} | الاختيار الصحيح: ${correct}`;
+  reviewHTML+=`<div style="border-bottom:1px solid #eee;padding:8px 0"><b>س ${i+1}:</b> اختيارك: <b>${student}</b> | الصحيح: <b style="color:#16a34a">${correct}</b> ${isOk?'✅':'❌'}</div>`;
+ });
+ Q2.forEach((item,i)=>{
+  let val=document.getElementById(`q2-${i}`).value.trim();
+  let isOk = norm(val)===norm(item.ans);
+  if(isOk) score+=2;
+  let res=document.getElementById(`r2-${i}`); res.style.display='block';
+  res.className='result '+(isOk?'ok':'bad');
+  res.innerHTML = isOk ? `✅ إجابة صحيحة - إجابتك: ${val} = الإجابة الصحيحة` : `❌ إجابة خاطئة - إجابتك: ${val||'لم تجب'} | الإجابة الصحيحة: ${item.ans}`;
+  reviewHTML+=`<div style="border-bottom:1px solid #eee;padding:8px 0"><b>أكمل ${i+1}:</b> إجابتك: <b>${val||'لم تجب'}</b> | الصحيح: <b style="color:#16a34a">${item.ans}</b> ${isOk?'✅':'❌'}</div>`;
+ });
+ // Essay bonus display: total out of 30, MCQ part 22 + essay assumed? Show MCQ score + note. To keep 30, add essay placeholder: show score/22 and converted to 30
+ let total30 = Math.round(score/22*30);
+ document.getElementById('scoreBox').style.display='block';
+ document.getElementById('showName').textContent=document.getElementById('studentName').value||'طالب أكاديمية الملط';
+ document.getElementById('finalScore').textContent=total30;
+ document.getElementById('finalMsg').textContent = total30>=27 ? 'ممتاز جداً 👏' : total30>=20 ? 'جيد جداً، راجع الأخطاء فوق' : 'محتاج مراجعة - شوف الحل الصحيح فوق وحاول تاني';
+ document.getElementById('reviewBox').style.display='block';
+ document.getElementById('review').innerHTML=reviewHTML + `<p style="text-align:center"><b>درجتك في أسئلة الاختيارات والأكمل: ${score} / 22 - وبالمعادلة لدرجة الامتحان الكلية: ${total30} / 30</b><br>مع تحياتي - أكاديمية الملط</p>`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
+
