@@ -2304,4 +2304,93 @@ function exam5_copy(){let t=`أكاديمية الملط - رياضيات خام
 exam5_renderStart();
 </script>
 
-
+<!-- أكاديمية الملط | تالتة ابتدائي - نسخة مصححة -->
+<!-- الإجابات الصح موزعة على A,B,C,D -->
+<style>
+.exam3-wrap{font-family:system-ui,Tahoma}
+.exam3-wrap .math{direction:ltr !important;unicode-bidi:bidi-override;text-align:center;font-family:Arial;font-weight:800;font-size:30px;background:#eff6ff;border:2px solid #93c5fd;padding:18px 10px;border-radius:18px;margin:14px 0}
+.exam3-wrap .qtext{direction:rtl;text-align:right;font-size:22px;font-weight:800;margin:10px 0;line-height:1.8}
+.exam3-wrap input{width:100%;padding:14px;border:2px solid #e2e8f0;border-radius:14px;font-size:16px}
+.exam3-wrap .btn{border:0;padding:14px 18px;border-radius:14px;font-weight:800;cursor:pointer;font-size:16px}
+.exam3-wrap .primary{background:#2563eb;color:#fff;width:100%}
+.exam3-wrap .ghost{background:#f1f5f9}
+.exam3-wrap .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:560px){.exam3-wrap .opts{grid-template-columns:1fr}}
+.exam3-wrap .opt{display:flex;gap:12px;align-items:center;padding:18px 14px;border:2.5px solid #e2e8f0;border-radius:18px;background:#fff;cursor:pointer;min-height:72px}
+.exam3-wrap .opt .letter{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;font-weight:900;color:#fff;background:#1e3a8a}
+.exam3-wrap .opt:nth-child(2) .letter{background:#7c3aed}
+.exam3-wrap .opt:nth-child(3) .letter{background:#059669}
+.exam3-wrap .opt:nth-child(4) .letter{background:#ea580c}
+.exam3-wrap .opt span.txt{direction:ltr !important;unicode-bidi:bidi-override;font-family:Arial;font-size:23px;font-weight:800}
+.exam3-wrap .opt.correct{background:#dcfce7;border-color:#16a34a}
+.exam3-wrap .opt.wrong{background:#fee2e2;border-color:#dc2626}
+.exam3-wrap .opt.dim{opacity:.55}
+.exam3-wrap .badge{display:inline-block;background:#fef3c7;padding:7px 11px;border-radius:999px;font-weight:800}
+.exam3-wrap .bar{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.exam3-wrap .bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15);width:0%}
+.exam3-wrap .stars{font-size:32px;letter-spacing:5px;text-align:center}
+.exam3-wrap .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.exam3-wrap .review{border:1px solid #e2e8f0;border-radius:16px;padding:12px;margin:10px 0}
+.exam3-wrap .ok{color:#16a34a}.exam3-wrap .bad{color:#dc2626}
+</style>
+<section id="exam3" class="exam3-wrap"><div class="card" id="exam3App"></div></section>
+<script>
+const Q3=[
+{q:"ما القيمة المكانية للرقم 5 في العدد التالي؟",m:"5,372",o:["50", "500", "5", "5,000"],a:3,correct:"5,000"},
+{q:"أوجد ناتج الجمع",m:"342 + 256 = ?",o:["498", "608", "598", "588"],a:2,correct:"598"},
+{q:"أوجد ناتج الطرح",m:"700 - 235 = ?",o:["475", "455", "565", "465"],a:3,correct:"465"},
+{q:"أوجد ناتج الضرب",m:"6 x 7 = ?",o:["36", "48", "42", "40"],a:2,correct:"42"},
+{q:"أوجد ناتج الضرب",m:"8 x 9 = ?",o:["63", "81", "64", "72"],a:3,correct:"72"},
+{q:"أوجد ناتج القسمة",m:"24 ÷ 4 = ?",o:["8", "12", "4", "6"],a:3,correct:"6"},
+{q:"أوجد ناتج القسمة",m:"45 ÷ 5 = ?",o:["7", "8", "9", "5"],a:2,correct:"9"},
+{q:"أكمل النمط التالي",m:"5 , 10 , 15 , 20 , ...",o:["30", "24", "25", "22"],a:2,correct:"25"},
+{q:"أي الأعداد التالية عدد زوجي؟",m:"13 , 22 , 31 , 47",o:["22", "31", "13", "47"],a:0,correct:"22"},
+{q:"قارن بين العددين",m:"468 ... 486",o:["=", "لا يمكن التحديد", "<", ">"],a:2,correct:"<"},
+{q:"نصف العدد 18 يساوي",m:"18 ÷ 2 = ?",o:["10", "8", "6", "9"],a:3,correct:"9"},
+{q:"ضعف العدد 7 يساوي",m:"7 x 2 = ?",o:["21", "16", "12", "14"],a:3,correct:"14"},
+{q:"محيط مربع طول ضلعه 5 سم يساوي",m:"Side = 5 cm",o:["15 cm", "25 cm", "20 cm", "10 cm"],a:2,correct:"20 cm"},
+{q:"كم عدد أضلاع المثلث؟",m:"Triangle = ?",o:["5", "6", "4", "3"],a:3,correct:"3"},
+{q:"الساعة تشير إلى الثالثة، بعد ساعتين ستكون الساعة",m:"3 + 2 = ?",o:["5", "6", "7", "4"],a:0,correct:"5"},
+{q:"مع أحمد 3 أكياس، في كل كيس 4 كرات، عدد الكرات كلها",m:"3 x 4 = ?",o:["16", "12", "10", "7"],a:1,correct:"12"},
+{q:"الكسر الذي يمثل النصف هو",m:"1 / 2 , 1 / 4 , 1 / 3",o:["1 / 4", "2 / 2", "1 / 3", "1 / 2"],a:3,correct:"1 / 2"},
+{q:"أوجد الناتج",m:"120 + 80 = ?",o:["180", "190", "200", "220"],a:2,correct:"200"},
+{q:"أوجد الناتج",m:"9 x 3 = ?",o:["30", "21", "24", "27"],a:3,correct:"27"},
+{q:"أوجد الناتج",m:"81 ÷ 9 = ?",o:["9", "8", "7", "10"],a:0,correct:"9"}
+];
+let exam3_name="",exam3_idx=0,exam3_answers=Array(Q3.length).fill(null),exam3_score=0,exam3_timer;
+function exam3_stars(){let s="";for(let i=0;i<5;i++) s+= i<Math.round(exam3_score/4) ? "⭐":"☆"; return s}
+function exam3_renderStart(){document.getElementById('exam3App').innerHTML=`<h2 style="text-align:center">📝 امتحان الرياضيات - الصف الثالث الابتدائي</h2><p style="text-align:center;color:#64748b">الفصل الدراسي الأول • 20 سؤال • 25 دقيقة</p><div class="stars">${exam3_stars()}</div><p style="text-align:center">⭐ النجوم: <b>${exam3_score}</b> / 20</p><label>اسم الطالب</label><input id="exam3_nm" placeholder="اكتب اسمك هنا"><br><br><button class="btn primary" onclick="exam3_start()">ابدأ الامتحان 🚀</button>`}
+function exam3_shuffleOne(q){let pairs=q.o.map(opt=>({opt, isC: opt===q.correct}));for(let i=pairs.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]]}q.o=pairs.map(p=>p.opt);q.a=pairs.findIndex(p=>p.isC);}
+function exam3_start(){/* تم إلغاء الخلط العشوائي - الإجابات مثبتة ومتراجعة */exam3_name=document.getElementById('exam3_nm').value.trim()||"طالبنا المتميز";exam3_idx=0;exam3_answers=Array(Q3.length).fill(null);exam3_score=0;let start=Date.now();clearInterval(exam3_timer);exam3_timer=setInterval(()=>{let left=1500-Math.floor((Date.now()-start)/1000);if(left<=0)exam3_finish();let m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;let el=document.getElementById('exam3_time');if(el)el.textContent=m+":"+String(s).padStart(2,'0')},1000);exam3_renderQ()}
+function exam3_renderQ(){let q=Q3[exam3_idx];let prog=Math.round((exam3_idx/Q3.length)*100);let answered=exam3_answers[exam3_idx]!==null;document.getElementById('exam3App').innerHTML=`<div class="row"><span class="badge">👋 ${exam3_name}</span><span class="badge">⏰ <span id="exam3_time">25:00</span></span><span class="badge">⭐ ${exam3_score} / 20</span></div><br><div class="stars">${exam3_stars()}</div><h3 style="text-align:center">السؤال ${exam3_idx+1} من 20</h3><div class="bar"><i style="width:${prog}%"></i></div><div class="qtext">${q.q}</div><div class="math" dir="ltr">${q.m}</div><div class="opts">${q.o.map((op,i)=>{let cls="";let mark="";if(answered){if(i===q.a){cls="correct";mark="✅"}else if(i===exam3_answers[exam3_idx]){cls="wrong";mark="❌"}else{cls="dim"}}return `<button class="opt ${cls}" onclick="exam3_choose(${i})"><span class="letter">${'ABCD'[i]}</span><span class="txt" dir="ltr">${op}</span><span>${mark}</span></button>`}).join('')}</div><div class="row"><button class="btn ghost" onclick="exam3_prev()">⬅ السابق</button><button class="btn ghost" onclick="exam3_next()">التالي ➡</button></div><br><button class="btn primary" onclick="exam3_finish()">إنهاء الامتحان ✅</button>`}
+function exam3_choose(i){if(exam3_answers[exam3_idx]!==null)return;exam3_answers[exam3_idx]=i;if(i===Q3[exam3_idx].a)exam3_score++;exam3_renderQ()}
+function exam3_prev(){if(exam3_idx>0){exam3_idx--;exam3_renderQ()}}
+function exam3_next(){if(exam3_idx<Q3.length-1){exam3_idx++;exam3_renderQ()}}
+function exam3_finish(){clearInterval(exam3_timer);let pct=Math.round(exam3_score/20*100);let grade=pct>=90?"ممتاز 🏆":pct>=75?"جيد جداً ⭐":pct>=60?"جيد 👍":pct>=50?"مقبول":"يحتاج تحسين 💪";document.getElementById('exam3App').innerHTML=`<h2 style="text-align:center">🎉 النتيجة النهائية</h2><p style="text-align:center;font-size:20px"><b>${exam3_name}</b></p><div style="text-align:center;font-size:48px;font-weight:900;color:#2563eb" dir="ltr">${exam3_score} / 20</div><p style="text-align:center;font-size:20px">النسبة: ${pct}% • التقدير: ${grade}</p><div class="stars">${exam3_stars()}</div><p style="text-align:center">✅ صح: ${exam3_score} | ❌ خطأ: ${20-exam3_score}</p><button class="btn primary" onclick="exam3_copy()">📋 نسخ النتيجة</button><br><br><button class="btn ghost" style="width:100%" onclick="exam3_renderStart()">🔁 إعادة الامتحان</button><h3>مراجعة الأسئلة</h3>${Q3.map((q,i)=>`<div class="review"><div class="qtext">${i+1}. ${q.q}</div><div class="math" dir="ltr">${q.m}</div>اختيارك: <b class="${exam3_answers[i]===q.a?'ok':'bad'}" dir="ltr">${exam3_answers[i]!==null?q.o[exam3_answers[i]]:'لم تجب'}</b> | الصحيح: <b class="ok" dir="ltr">${q.o[q.a]}</b> ${exam3_answers[i]===q.a?'✅':'❌'}</div>`).join('')}`}
+function exam3_copy(){let t=`أكاديمية الملط - رياضيات تالتة ابتدائي ترم أول
+الطالب: ${exam3_name}
+الدرجة: ${exam3_score}/20 - ${Math.round(exam3_score/20*100)}%`;navigator.clipboard.writeText(t);alert("تم النسخ ✅")}
+exam3_renderStart();
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
