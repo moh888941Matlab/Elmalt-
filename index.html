@@ -2221,5 +2221,87 @@ function checkExam(){
 </html>
 
 
+<!-- امتحان خامسة ابتدائي - بالعربية - الرياضيات من اليسار لليمين -->
+<!-- انسخ كل الملف وحطه في index.html قبل <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style></body> -->
+<!-- زر القائمة: <button onclick="show('exam5',this)">📝 امتحان خامسة ابتدائي</button> -->
+<style>
+.exam5-wrap{font-family:system-ui,Tahoma}
+.exam5-wrap .math{direction:ltr !important;unicode-bidi:isolate;text-align:center;font-family:Arial;font-weight:700;font-size:24px;background:#eff6ff;border:1px solid #bfdbfe;padding:14px;border-radius:14px;margin:12px 0;direction:ltr}
+.exam5-wrap .qtext{direction:rtl;text-align:right;font-size:20px;font-weight:800;margin:10px 0;line-height:1.7}
+.exam5-wrap input{width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px}
+.exam5-wrap .btn{border:0;padding:13px 18px;border-radius:12px;font-weight:800;cursor:pointer;font-size:16px}
+.exam5-wrap .primary{background:#2563eb;color:#fff;width:100%}
+.exam5-wrap .ghost{background:#f1f5f9}
+.exam5-wrap .opt{width:100%;display:flex;gap:10px;align-items:center;padding:14px;margin:9px 0;border:2px solid #e2e8f0;border-radius:14px;background:#fff;cursor:pointer}
+.exam5-wrap .opt span.txt{direction:ltr;unicode-bidi:isolate;font-family:Arial;font-size:20px;font-weight:700}
+.exam5-wrap .opt.correct{background:#dcfce7;border-color:#16a34a}
+.exam5-wrap .opt.wrong{background:#fee2e2;border-color:#dc2626}
+.exam5-wrap .badge{display:inline-block;background:#fef3c7;padding:6px 10px;border-radius:999px;font-weight:800}
+.exam5-wrap .bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.exam5-wrap .bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15);width:0%}
+.exam5-wrap .stars{font-size:28px;letter-spacing:4px;text-align:center}
+.exam5-wrap .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.exam5-wrap .review{border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin:10px 0}
+.exam5-wrap .ok{color:#16a34a}.exam5-wrap .bad{color:#dc2626}
+</style>
+
+<section id="exam5" class="exam5-wrap"><div class="card" id="examApp"></div></section>
+
+<script>
+const Q5=[
+{q:"ما القيمة المكانية للرقم 7 في العدد",m:"47,532,891",o:["7,000,000","70,000","700,000","7,000"],a:0},
+{q:"قرّب العدد إلى أقرب مئة",m:"4,678",o:["4,600","4,700","4,000","5,000"],a:1},
+{q:"أوجد ناتج الجمع",m:"3.5 + 2.4 = ?",o:["5.9","5.7","6.9","5.19"],a:0},
+{q:"أوجد ناتج الطرح",m:"7.8 - 3.25 = ?",o:["4.55","4.65","4.45","5.55"],a:0},
+{q:"أوجد ناتج الضرب",m:"0.6 x 4 = ?",o:["2.4","2.6","0.24","24"],a:0},
+{q:"أوجد ناتج القسمة",m:"1.2 ÷ 3 = ?",o:["0.4","0.3","4","0.04"],a:0},
+{q:"بسّط الكسر",m:"12 / 18 = ?",o:["2 / 3","3 / 4","1 / 2","6 / 9"],a:0},
+{q:"أي الكسرين أكبر؟",m:"3 / 4 or 2 / 3",o:["3 / 4","2 / 3","متساويان","لا يمكن التحديد"],a:0},
+{q:"أوجد ناتج الجمع",m:"1 / 2 + 1 / 4 = ?",o:["3 / 4","2 / 6","1 / 6","3 / 8"],a:0},
+{q:"أوجد ناتج الضرب",m:"45 x 12 = ?",o:["540","450","480","560"],a:0},
+{q:"أوجد ناتج القسمة",m:"936 ÷ 12 = ?",o:["78","76","82","88"],a:0},
+{q:"أي الأعداد التالية عدد أولي؟",m:"17 , 21 , 27 , 33",o:["17","21","27","33"],a:0},
+{q:"العامل المشترك للعددين 12 و 18 هو",m:"12 , 18",o:["6","4","8","9"],a:0},
+{q:"أكمل النمط",m:"3 , 6 , 12 , 24 , ...",o:["48","36","30","28"],a:0},
+{q:"محيط مربع طول ضلعه 9 سم يساوي",m:"Side = 9 cm",o:["36 cm","81 cm","18 cm","27 cm"],a:0},
+{q:"مساحة مستطيل طوله 8 سم وعرضه 5 سم تساوي",m:"8 cm x 5 cm",o:["40 cm²","26 cm²","13 cm²","80 cm²"],a:0},
+{q:"حجم مكعب طول حرفه 3 سم يساوي",m:"Side = 3 cm",o:["27 cm³","9 cm³","18 cm³","12 cm³"],a:0},
+{q:"حوّل",m:"2.5 m = ... cm",o:["250 cm","25 cm","2500 cm","205 cm"],a:0},
+{q:"مجموع قياسات زوايا المثلث يساوي",m:"Triangle angles = ?",o:["180°","90°","360°","120°"],a:0},
+{q:"المنوال لمجموعة القيم التالية هو",m:"2 , 5 , 5 , 7 , 9 , 5",o:["5","2","7","9"],a:0},
+];
+let exam5_name="",exam5_idx=0,exam5_answers=Array(Q5.length).fill(null),exam5_score=0,exam5_timer;
+function exam5_stars(){let s="";for(let i=0;i<5;i++) s+= i<Math.round(exam5_score/4) ? "⭐":"☆"; return s}
+function exam5_renderStart(){document.getElementById('examApp').innerHTML=`<h2 style="text-align:center">📝 امتحان الرياضيات - الصف الخامس الابتدائي - الفصل الدراسي الأول</h2><p style="text-align:center;color:#64748b">20 سؤال • 30 دقيقة • النتيجة فوراً</p><div class="stars">${exam5_stars()}</div><p style="text-align:center">⭐ النجوم: <b>${exam5_score}</b> / 20</p><label>اسم الطالب</label><input id="exam5_nm" placeholder="اكتب اسمك هنا"><br><br><button class="btn primary" onclick="exam5_start()">ابدأ الامتحان 🚀</button>`}
+function exam5_start(){exam5_name=document.getElementById('exam5_nm').value.trim()||"طالبنا المتميز";exam5_idx=0;exam5_answers=Array(Q5.length).fill(null);exam5_score=0;let start=Date.now();clearInterval(exam5_timer);exam5_timer=setInterval(()=>{let left=1800-Math.floor((Date.now()-start)/1000);if(left<=0)exam5_finish();let m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;let el=document.getElementById('exam5_time');if(el)el.textContent=m+":"+String(s).padStart(2,'0')},1000);exam5_renderQ()}
+function exam5_renderQ(){let q=Q5[exam5_idx];let prog=Math.round((exam5_idx/Q5.length)*100);document.getElementById('examApp').innerHTML=`<div class="row"><span class="badge">👋 ${exam5_name}</span><span class="badge">⏰ <span id="exam5_time">30:00</span></span><span class="badge">⭐ ${exam5_score} / 20</span></div><br><div class="stars">${exam5_stars()}</div><h3 style="text-align:center">السؤال ${exam5_idx+1} من 20</h3><div class="bar"><i style="width:${prog}%"></i></div><div class="qtext">${q.q}</div><div class="math" dir="ltr">${q.m}</div>${q.o.map((op,i)=>`<button class="opt ${exam5_answers[exam5_idx]!==null?(i===q.a?'correct':i===exam5_answers[exam5_idx]?'wrong':''):''}" onclick="exam5_choose(${i})"><span style="background:#1e3a8a;color:#fff;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;flex-shrink:0">${'ABCD'[i]}</span><span class="txt">${op}</span> ${exam5_answers[exam5_idx]!==null&&i===q.a?' ✅':''}</button>`).join('')}<div class="row"><button class="btn ghost" onclick="exam5_prev()">⬅ السابق</button><button class="btn ghost" onclick="exam5_next()">التالي ➡</button></div><br><button class="btn primary" onclick="exam5_finish()">إنهاء الامتحان ✅</button>`}
+function exam5_choose(i){if(exam5_answers[exam5_idx]!==null)return;exam5_answers[exam5_idx]=i;if(i===Q5[exam5_idx].a)exam5_score++;exam5_renderQ()}
+function exam5_prev(){if(exam5_idx>0){exam5_idx--;exam5_renderQ()}}
+function exam5_next(){if(exam5_idx<Q5.length-1){exam5_idx++;exam5_renderQ()}}
+function exam5_finish(){clearInterval(exam5_timer);let pct=Math.round(exam5_score/20*100);let grade=pct>=90?"ممتاز 🏆":pct>=75?"جيد جداً ⭐":pct>=60?"جيد 👍":pct>=50?"مقبول":"يحتاج تحسين 💪";document.getElementById('examApp').innerHTML=`<h2 style="text-align:center">🎉 النتيجة النهائية</h2><p style="text-align:center;font-size:20px"><b>${exam5_name}</b></p><div style="text-align:center;font-size:48px;font-weight:900;color:#2563eb">${exam5_score} / 20</div><p style="text-align:center;font-size:20px">النسبة: ${pct}% • التقدير: ${grade}</p><div class="stars">${exam5_stars()}</div><p style="text-align:center">✅ صح: ${exam5_score} | ❌ خطأ: ${20-exam5_score}</p><button class="btn primary" onclick="exam5_copy()">📋 نسخ النتيجة</button><br><br><button class="btn ghost" style="width:100%" onclick="exam5_renderStart()">🔁 إعادة الامتحان</button><h3>مراجعة الأسئلة</h3>${Q5.map((q,i)=>`<div class="review"><div class="qtext">${i+1}. ${q.q}</div><div class="math" dir="ltr">${q.m}</div>اختيارك: <b class="${exam5_answers[i]===q.a?'ok':'bad'}" dir="ltr">${exam5_answers[i]!==null?q.o[exam5_answers[i]]:'لم تجب'}</b> | الصحيح: <b class="ok" dir="ltr">${q.o[q.a]}</b> ${exam5_answers[i]===q.a?'✅':'❌'}</div>`).join('')}`}
+function exam5_copy(){let t=`أكاديمية الملط - رياضيات خامسة ابتدائي ترم أول\nالطالب: ${exam5_name}\nالدرجة: ${exam5_score}/20 - ${Math.round(exam5_score/20*100)}%`;navigator.clipboard.writeText(t);alert("تم النسخ ✅")}
+exam5_renderStart();
+</script>
 
 
