@@ -2394,3 +2394,1026 @@ exam3_renderStart();
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
 </style>
+
+
+
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الملط | امتحان رياضيات شامل - الصف الأول الثانوي</title>
+    
+    <!-- خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة KaTeX لعرض المعادلات والرموز الرياضية بدقة عالية من اليسار لليمين -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيصات لضمان عرض التعبيرات الرياضية من اليسار إلى اليمين بدقة */
+        .katex {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            font-size: 1.15em !important;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+        .math-ltr {
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: isolate;
+        }
+        /* تأثيرات حركية ناعمة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        /* تنسيق الطباعة */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            #almalt-exam-widget { box-shadow: none !important; border: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-brand-600 selection:text-white py-6 px-3 sm:px-6">
+
+    <!-- حاوية التطبيق الرئيسية (جاهزة للتضمين في نهاية أي صفحة) -->
+    <section id="almalt-exam-widget" class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden transition-all duration-300">
+        
+        <!-- الشريط العلوي للهوية (Header) -->
+        <header class="bg-gradient-to-l from-slate-900 via-brand-900 to-indigo-900 text-white p-5 sm:p-7 relative overflow-hidden">
+            <!-- زخرفة خلفية هندسية -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shrink-0 text-slate-900 font-black text-2xl">
+                        <i data-lucide="sigma" class="w-8 h-8 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded-full">أكاديمية الملط</span>
+                            <span class="text-xs text-indigo-200 font-semibold">الصف الأول الثانوي</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight text-white">
+                            امتحان الرياضيات الشامل - الفصل الدراسي الأول
+                        </h1>
+                        <p class="text-xs sm:text-sm text-indigo-200 mt-0.5">يشمل: الجبر • حساب المثلثات • الهندسة المستوية</p>
+                    </div>
+                </div>
+
+                <!-- المؤقت الزمني (يظهر أثناء الامتحان) -->
+                <div id="header-timer-box" class="hidden items-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-2xl self-start md:self-auto">
+                    <div class="flex items-center gap-2 text-amber-300">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                        <span id="timer-display" class="font-mono text-xl font-bold tracking-wider" dir="ltr">45:00</span>
+                    </div>
+                    <button id="toggle-timer-btn" onclick="toggleTimer()" title="إيقاف / استئناف المؤقت" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+                        <i id="timer-icon" data-lucide="pause" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== 1. شاشة البداية (Start Screen) ==================== -->
+        <div id="start-screen" class="p-6 sm:p-10 animate-fade-in">
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 mb-4">
+                    <i data-lucide="graduation-cap" class="w-9 h-9"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">مستعد لاختبار مستواك في الرياضيات؟</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    تم إعداد هذا الاختبار الشامل بواسطة <strong class="text-brand-600">أكاديمية الملط</strong> ليحاكي نظام التقييم الحديث للصف الأول الثانوي، مع تصحيح فوري وتحليل دقيق لأدائك في كل فرع.
+                </p>
+
+                <!-- بطاقات معلومات الاختبار -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 my-7">
+                    <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl">
+                        <div class="text-brand-600 font-black text-xl sm:text-2xl">18</div>
+                        <div class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">سؤال متنوع</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl">
+                        <div class="text-emerald-600 font-black text-xl sm:text-2xl">45</div>
+                        <div class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">دقيقة (اختياري)</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl">
+                        <div class="text-amber-600 font-black text-xl sm:text-2xl">3</div>
+                        <div class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">فروع المنهج</div>
+                    </div>
+                </div>
+
+                <!-- إدخال اسم الطالب -->
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-right mb-6">
+                    <label for="student-name" class="block text-sm font-bold text-slate-700 mb-2">
+                        اسم الطالب (اختياري - يظهر في شهادة النتيجة):
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا..." 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-slate-800 font-semibold transition">
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-xs text-slate-500">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                        <span>جميع الرموز والمعادلات الرياضية مكتوبة بالصيغة العالمية من اليسار إلى اليمين (<span dir="ltr" class="font-mono font-bold">LTR</span>).</span>
+                    </div>
+                </div>
+
+                <button onclick="startExam()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-l from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-extrabold text-lg rounded-2xl shadow-lg shadow-brand-500/30 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 mx-auto">
+                    <span>ابدأ الامتحان الآن</span>
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== 2. شاشة الامتحان (Exam Interface) ==================== -->
+        <div id="exam-screen" class="hidden">
+            <!-- شريط التقدم العلوي -->
+            <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-600 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span>السؤال <span id="current-q-num" class="text-brand-600 font-black">1</span> من <span id="total-q-num">18</span></span>
+                        <span class="text-slate-300">|</span>
+                        <span id="question-branch-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">الجبر</span>
+                    </div>
+                    <div>
+                        تمت الإجابة على <span id="answered-count" class="text-emerald-600 font-black">0</span> / 18
+                    </div>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-l from-brand-600 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- منطقة السؤال والخيارات -->
+                <div class="lg:col-span-8 p-5 sm:p-8 border-b lg:border-b-0 lg:border-l border-slate-200 flex flex-col justify-between min-h-[420px]">
+                    <div id="question-container" class="animate-fade-in">
+                        <!-- رأس السؤال وزر التحديد للمراجعة -->
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-600 text-white font-black text-base shrink-0" id="q-badge-number">1</span>
+                            <button id="flag-btn" onclick="toggleFlag()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition">
+                                <i data-lucide="flag" class="w-4 h-4"></i>
+                                <span id="flag-text">تحديد للمراجعة</span>
+                            </button>
+                        </div>
+
+                        <!-- نص السؤال -->
+                        <div id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-7">
+                            <!-- يتم حقن نص السؤال هنا -->
+                        </div>
+
+                        <!-- الخيارات الأربعة -->
+                        <div id="options-list" class="space-y-3.5">
+                            <!-- يتم حقن الخيارات هنا -->
+                        </div>
+                    </div>
+
+                    <!-- أزرار التنقل السفلية -->
+                    <div class="flex items-center justify-between gap-3 pt-8 mt-6 border-t border-slate-100">
+                        <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            <span>السابق</span>
+                        </button>
+
+                        <button id="next-btn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-brand-500/20 transition">
+                            <span>التالي</span>
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- لوحة التنقل السريع (Question Navigator) -->
+                <div class="lg:col-span-4 bg-slate-50/70 p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-brand-600"></i>
+                            <span>خريطة الأسئلة</span>
+                        </h3>
+                        
+                        <!-- شبكة أرقام الأسئلة -->
+                        <div id="navigator-grid" class="grid grid-cols-6 gap-2 mb-5">
+                            <!-- يتم توليد الأزرار ديناميكياً -->
+                        </div>
+
+                        <!-- دليل الألوان -->
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 space-y-2 text-xs font-semibold text-slate-600">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-md bg-brand-600 inline-block"></span>
+                                <span>السؤال الحالي</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span>
+                                <span>تمت الإجابة عليه</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-md bg-amber-400 inline-block"></span>
+                                <span>محدد للمراجعة</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-md bg-white border border-slate-300 inline-block"></span>
+                                <span>لم يُجب بعد</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- زر تسليم الامتحان -->
+                    <div class="mt-6 pt-4 border-t border-slate-200">
+                        <button onclick="openSubmitModal()" class="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            <span>تسليم الامتحان وعرض النتيجة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. شاشة النتائج والتحليل (Results Dashboard) ==================== -->
+        <div id="results-screen" class="hidden p-5 sm:p-8 animate-fade-in">
+            <!-- بطاقة النتيجة الرئيسية -->
+            <div class="bg-gradient-to-bl from-slate-900 via-brand-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden mb-8">
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-right">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold mb-2">
+                            تقرير الأداء الشامل • أكاديمية الملط
+                        </span>
+                        <h2 id="result-student-greeting" class="text-2xl sm:text-3xl font-black">أحسنت يا بطل!</h2>
+                        <p id="result-grade-badge" class="text-indigo-200 font-bold text-base sm:text-lg mt-1">التقدير العام: ممتاز</p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-4 text-xs sm:text-sm text-indigo-100">
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                                صحيحة: <strong id="res-correct-count">0</strong>
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl">
+                                <i data-lucide="x-circle" class="w-4 h-4 text-rose-400"></i>
+                                خاطئة: <strong id="res-wrong-count">0</strong>
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl">
+                                <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+                                الزمن: <strong id="res-time-taken" dir="ltr">00:00</strong>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- دائرة النسبة المئوية -->
+                    <div class="flex flex-col items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 w-36 h-36 rounded-full shrink-0 shadow-inner">
+                        <span id="res-percentage" class="text-3xl sm:text-4xl font-black text-amber-400" dir="ltr">0%</span>
+                        <span id="res-score-fraction" class="text-xs font-bold text-indigo-100 mt-1" dir="ltr">0 / 18</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تحليل الأداء حسب الفروع الثلاثة -->
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-600"></i>
+                <span>تحليل المستوى حسب فروع الرياضيات</span>
+            </h3>
+            <div id="branch-analytics" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <!-- يتم حقن بطاقات الفروع هنا -->
+            </div>
+
+            <!-- أزرار التحكم بالنتيجة -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-8 no-print">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterReview('all')" id="filter-all" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white transition">جميع الأسئلة (18)</button>
+                    <button onclick="filterReview('wrong')" id="filter-wrong" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-rose-50 transition">الأخطاء فقط</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 flex items-center gap-1.5 transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>طباعة النتيجة</span>
+                    </button>
+                    <button onclick="resetExam()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-slate-900 flex items-center gap-1.5 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>إعادة الامتحان</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- المراجعة التفصيلية وخطوات الحل النموذجية -->
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                <i data-lucide="book-open-check" class="w-5 h-5 text-emerald-600"></i>
+                <span>نموذج الإجابة وخطوات الحل التفصيلية</span>
+            </h3>
+            <div id="review-list" class="space-y-5">
+                <!-- يتم حقن مراجعة الأسئلة هنا -->
+            </div>
+        </div>
+
+        <!-- التذييل (Footer) -->
+        <footer class="bg-slate-50 border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-500 font-semibold">
+            جميع الحقوق محفوظة &copy; <span class="text-brand-700 font-bold">أكاديمية الملط للرياضيات</span> — الصف الأول الثانوي (الفصل الدراسي الأول)
+        </footer>
+    </section>
+
+    <!-- ==================== نافذة تأكيد التسليم (Custom Modal - بدون alert/confirm) ==================== -->
+    <div id="submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">تأكيد تسليم الامتحان</h3>
+            <p id="modal-summary-text" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                هل أنت متأكد من رغبتك في إنهاء الامتحان وعرض النتيجة النهائية؟
+            </p>
+            <div class="flex items-center justify-end gap-3 mt-6">
+                <button onclick="closeSubmitModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                    مراجعة إجاباتي
+                </button>
+                <button onclick="finishExam()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+                    نعم، اعتمد النتيجة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== كود JavaScript وبنك الأسئلة ==================== -->
+    <script>
+        // بنك الأسئلة الشامل لمنهج الصف الأول الثانوي (الترم الأول) - 18 سؤالاً
+        // ملاحظة: تم تغليف جميع الرموز والمعادلات بـ $ ... $ ليتم عرضها LTR بواسطة KaTeX
+        const questionsData = [
+            // --- فرع الجبر (6 أسئلة) ---
+            {
+                id: 1,
+                branch: "الجبر",
+                question: "أوجد أبسط صورة للمقدار التخيلي: $i^{43} + i^{-18}$ حيث $i^2 = -1$",
+                options: [
+                    "$-i - 1$",
+                    "$i - 1$",
+                    "$-i + 1$",
+                    "$0$"
+                ],
+                correct: 0,
+                explanation: "بما أن $i^4 = 1$: نقسم الأس على $4$ لإيجاد الباقي: $i^{43} = i^{40} \\cdot i^3 = 1 \\cdot (-i) = -i$. وكذلك $i^{-18} = i^{-18 + 20} = i^2 = -1$. إذن الناتج هو $-i - 1$."
+            },
+            {
+                id: 2,
+                branch: "الجبر",
+                question: "إذا كان جذرا المعادلة التربيعية $x^2 - 6x + k = 0$ حقيقيين متساويين، فإن قيمة $k$ تساوي:",
+                options: [
+                    "$6$",
+                    "$9$",
+                    "$-9$",
+                    "$36$"
+                ],
+                correct: 1,
+                explanation: "الجذران حقيقيان متساويان عندما يكون المميز $\\Delta = b^2 - 4ac = 0$. هنا $a = 1, b = -6, c = k$. بالتعويض: $(-6)^2 - 4(1)(k) = 0 \\implies 36 - 4k = 0 \\implies k = 9$."
+            },
+            {
+                id: 3,
+                branch: "الجبر",
+                question: "إذا كان أحد جذري المعادلة $2x^2 + (k - 3)x - 5 = 0$ معكوساً جمعياً للجذر الآخر، فإن قيمة $k$ تساوي:",
+                options: [
+                    "$-3$",
+                    "$0$",
+                    "$3$",
+                    "$5$"
+                ],
+                correct: 2,
+                explanation: "عندما يكون أحد الجذرين معكوساً جمعياً للآخر، فإن معامل $x$ يساوي صفراً ($b = 0$). إذن $k - 3 = 0 \\implies k = 3$."
+            },
+            {
+                id: 4,
+                branch: "الجبر",
+                question: "إذا كان $L, M$ هما جذرا المعادلة $x^2 - 5x + 3 = 0$، فإن قيمة المقدار $L^2 + M^2$ تساوي:",
+                options: [
+                    "$19$",
+                    "$25$",
+                    "$31$",
+                    "$13$"
+                ],
+                correct: 0,
+                explanation: "مجموع الجذرين $L + M = -\\frac{b}{a} = 5$، وحاصل ضربهما $L \\cdot M = \\frac{c}{a} = 3$. نستخدم المتطابقة: $L^2 + M^2 = (L + M)^2 - 2LM = (5)^2 - 2(3) = 25 - 6 = 19$."
+            },
+            {
+                id: 5,
+                branch: "الجبر",
+                question: "الدالة $f(x) = -x^2 + 4x - 4$ تكون سالبة لجميع قيم $x \\in \\mathbb{R}$ ما عدا عندما $x$ تساوي:",
+                options: [
+                    "$-2$",
+                    "$2$",
+                    "$4$",
+                    "$0$"
+                ],
+                correct: 1,
+                explanation: "نوجد أصفار الدالة: $-x^2 + 4x - 4 = 0 \\implies -(x - 2)^2 = 0 \\implies x = 2$. وبما أن معامل $x^2$ سالب ($a = -1 < 0$) والمميز يساوي صفراً، فإن إشارة الدالة سالبة دائماً ما عدا عند $x = 2$ حيث $f(2) = 0$."
+            },
+            {
+                id: 6,
+                branch: "الجبر",
+                question: "مجموعة حل المتباينة $x^2 - 5x - 6 \\le 0$ في $\\mathbb{R}$ هي:",
+                options: [
+                    "$[-1, 6]$",
+                    "$(-1, 6)$",
+                    "$\\mathbb{R} - [-1, 6]$",
+                    "$\\mathbb{R} - (-1, 6)$"
+                ],
+                correct: 0,
+                explanation: "نحلل المقدار: $(x - 6)(x + 1) = 0 \\implies x = 6$ أو $x = -1$. إشارة معامل $x^2$ موجبة، فتكون الدالة سالبة أو تساوي صفراً بين الجذرين، أي في الفترة المغلقة $[-1, 6]$."
+            },
+
+            // --- فرع حساب المثلثات (6 أسئلة) ---
+            {
+                id: 7,
+                branch: "حساب المثلثات",
+                question: "الزاوية التي قياسها $-850^\\circ$ تقع في الربع:",
+                options: [
+                    "الأول",
+                    "الثاني",
+                    "الثالث",
+                    "الرابع"
+                ],
+                correct: 2,
+                explanation: "نضيف دورات كاملة ($360^\\circ$) للحصول على أصغر قياس موجب: $-850^\\circ + 3 \\times 360^\\circ = -850^\\circ + 1080^\\circ = 230^\\circ$. وبما أن $180^\\circ < 230^\\circ < 270^\\circ$، فهي تقع في الربع الثالث."
+            },
+            {
+                id: 8,
+                branch: "حساب المثلثات",
+                question: "قوس في دائرة طوله $6\\pi\\text{ cm}$ ويقابل زاوية مركزية قياسها $120^\\circ$، فإن طول نصف قطر الدائرة يساوي:",
+                options: [
+                    "$6\\text{ cm}$",
+                    "$9\\text{ cm}$",
+                    "$12\\text{ cm}$",
+                    "$18\\text{ cm}$"
+                ],
+                correct: 1,
+                explanation: "نحول الزاوية إلى القياس الدائري: $\\theta_{\\text{rad}} = 120^\\circ \\times \\frac{\\pi}{180^\\circ} = \\frac{2\\pi}{3}$. من العلاقة $r = \\frac{L}{\\theta_{\\text{rad}}} = \\frac{6\\pi}{\\frac{2\\pi}{3}} = 6\\pi \\times \\frac{3}{2\\pi} = 9\\text{ cm}$."
+            },
+            {
+                id: 9,
+                branch: "حساب المثلثات",
+                question: "إذا كان الضلع النهائي لزاوية موجهة $\\theta$ في وضعها القياسي يقطع دائرة الوحدة في النقطة $(-\\frac{3}{5}, y)$ حيث $y > 0$، فإن قيمة $\\sec(\\theta) + \\tan(\\theta)$ تساوي:",
+                options: [
+                    "$-3$",
+                    "$3$",
+                    "$-\\frac{1}{3}$",
+                    "$\\frac{1}{3}$"
+                ],
+                correct: 0,
+                explanation: "من معادلة دائرة الوحدة $x^2 + y^2 = 1$: $(-\\frac{3}{5})^2 + y^2 = 1 \\implies y^2 = \\frac{16}{25} \\implies y = \\frac{4}{5}$ (لأن $y > 0$). إذن $\\cos\\theta = -\\frac{3}{5}$ و $\\sin\\theta = \\frac{4}{5}$. ومنها $\\sec\\theta = -\\frac{5}{3}$ و $\\tan\\theta = -\\frac{4}{3}$. المجموع $= -\\frac{5}{3} - \\frac{4}{3} = -\\frac{9}{3} = -3$."
+            },
+            {
+                id: 10,
+                branch: "حساب المثلثات",
+                question: "إذا كان $\\sin(2\\theta + 15^\\circ) = \\cos(\\theta + 30^\\circ)$ حيث $\\theta$ زاوية حادة موجبة، فإن قياس زاوية $\\theta$ يساوي:",
+                options: [
+                    "$15^\\circ$",
+                    "$20^\\circ$",
+                    "$25^\\circ$",
+                    "$30^\\circ$"
+                ],
+                correct: 0,
+                explanation: "بما أن $\\sin A = \\cos B$ للزوايا الحادة، فإن $A + B = 90^\\circ$. إذن $(2\\theta + 15^\\circ) + (\\theta + 30^\\circ) = 90^\\circ \\implies 3\\theta + 45^\\circ = 90^\\circ \\implies 3\\theta = 45^\\circ \\implies \\theta = 15^\\circ$."
+            },
+            {
+                id: 11,
+                branch: "حساب المثلثات",
+                question: "أبسط صورة للمقدار: $\\sin(180^\\circ - \\theta) \\cdot \\csc(\\theta) + \\cos(270^\\circ + \\theta) \\cdot \\sec(90^\\circ - \\theta)$ هي:",
+                options: [
+                    "$0$",
+                    "$1$",
+                    "$2$",
+                    "$-1$"
+                ],
+                correct: 2,
+                explanation: "نبسط كل حد: $\\sin(180^\\circ - \\theta) = \\sin\\theta$، و $\\sin\\theta \\cdot \\csc\\theta = 1$. وفي الحد الثاني: $\\cos(270^\\circ + \\theta) = \\sin\\theta$، و $\\sec(90^\\circ - \\theta) = \\csc\\theta$، وحاصل ضربهما $= 1$. إذن الناتج الكلي $= 1 + 1 = 2$."
+            },
+            {
+                id: 12,
+                branch: "حساب المثلثات",
+                question: "مدى الدالة $f(\\theta) = 3 \\cos(2\\theta)$ هو:",
+                options: [
+                    "$[-1, 1]$",
+                    "$[-2, 2]$",
+                    "$[-3, 3]$",
+                    "$[0, 3]$"
+                ],
+                correct: 2,
+                explanation: "مدى الدالة المثلثية $f(\\theta) = a \\cos(b\\theta)$ هو الفترة المغلقة $[-|a|, |a|]$. هنا $a = 3$، إذن المدى هو $[-3, 3]$."
+            },
+
+            // --- فرع الهندسة المستوية (6 أسئلة) ---
+            {
+                id: 13,
+                branch: "الهندسة المستوية",
+                question: "مضلعان متشابهان النسبة بين محيطيهما $3 : 5$، فإذا كانت مساحة المضلع الأصغر $36\\text{ cm}^2$، فإن مساحة المضلع الأكبر تساوي:",
+                options: [
+                    "$60\\text{ cm}^2$",
+                    "$100\\text{ cm}^2$",
+                    "$90\\text{ cm}^2$",
+                    "$120\\text{ cm}^2$"
+                ],
+                correct: 1,
+                explanation: "النسبة بين مساحتي مضلعين متشابهين تساوي مربع النسبة بين محيطيهما: $\\frac{A_1}{A_2} = \\left(\\frac{3}{5}\\right)^2 = \\frac{9}{25}$. بالتعويض: $\\frac{36}{A_2} = \\frac{9}{25} \\implies A_2 = \\frac{36 \\times 25}{9} = 100\\text{ cm}^2$."
+            },
+            {
+                id: 14,
+                branch: "الهندسة المستوية",
+                question: "في المثلث $\\triangle ABC$، إذا كان $\\overline{DE} \\parallel \\overline{BC}$ حيث $D \\in \\overline{AB}$ و $E \\in \\overline{AC}$، وكان $AD = 4\\text{ cm}$، $DB = 6\\text{ cm}$، $AE = 6\\text{ cm}$، فإن طول $\\overline{EC}$ يساوي:",
+                options: [
+                    "$4\\text{ cm}$",
+                    "$8\\text{ cm}$",
+                    "$9\\text{ cm}$",
+                    "$10\\text{ cm}$"
+                ],
+                correct: 2,
+                explanation: "بما أن $\\overline{DE} \\parallel \\overline{BC}$، فمن نظرية تاليس: $\\frac{AD}{DB} = \\frac{AE}{EC} \\implies \\frac{4}{6} = \\frac{6}{EC} \\implies EC = \\frac{6 \\times 6}{4} = 9\\text{ cm}$."
+            },
+            {
+                id: 15,
+                branch: "الهندسة المستوية",
+                question: "وتران $\\overline{AB}$ و $\\overline{CD}$ متقاطعان في نقطة $E$ داخل دائرة. إذا كان $AE = 4\\text{ cm}$، $EB = 9\\text{ cm}$، $CE = 6\\text{ cm}$، فإن طول $\\overline{ED}$ يساوي:",
+                options: [
+                    "$5\\text{ cm}$",
+                    "$6\\text{ cm}$",
+                    "$7\\text{ cm}$",
+                    "$12\\text{ cm}$"
+                ],
+                correct: 1,
+                explanation: "من تطبيقات التشابه في الدائرة (تقاطع وترين بالداخل): $AE \\times EB = CE \\times ED \\implies 4 \\times 9 = 6 \\times ED \\implies 36 = 6 \\cdot ED \\implies ED = 6\\text{ cm}$."
+            },
+            {
+                id: 16,
+                branch: "الهندسة المستوية",
+                question: "من نقطة $A$ خارج دائرة رُسم مماس $\\overline{AB}$ وقاطع $\\overline{ACD}$ يقطع الدائرة في $C, D$. إذا كان $AC = 4\\text{ cm}$ و $CD = 5\\text{ cm}$، فإن طول المماس $AB$ يساوي:",
+                options: [
+                    "$6\\text{ cm}$",
+                    "$9\\text{ cm}$",
+                    "$20\\text{ cm}$",
+                    "$4.5\\text{ cm}$"
+                ],
+                correct: 0,
+                explanation: "طول القاطع الكلي $AD = AC + CD = 4 + 5 = 9\\text{ cm}$. من قاعدة المماس والقاطع: $(AB)^2 = AC \\times AD = 4 \\times 9 = 36 \\implies AB = \\sqrt{36} = 6\\text{ cm}$."
+            },
+            {
+                id: 17,
+                branch: "الهندسة المستوية",
+                question: "في المثلث $\\triangle ABC$، إذا كان $\\overrightarrow{AD}$ ينصف زاوية $\\angle A$ ويقطع $\\overline{BC}$ في $D$، وكان $AB = 8\\text{ cm}$، $AC = 12\\text{ cm}$، $BD = 6\\text{ cm}$، فإن طول $\\overline{DC}$ يساوي:",
+                options: [
+                    "$4\\text{ cm}$",
+                    "$8\\text{ cm}$",
+                    "$9\\text{ cm}$",
+                    "$10\\text{ cm}$"
+                ],
+                correct: 2,
+                explanation: "من نظرية منصف الزاوية الداخلية للمثلث: $\\frac{AB}{AC} = \\frac{BD}{DC} \\implies \\frac{8}{12} = \\frac{6}{DC} \\implies DC = \\frac{12 \\times 6}{8} = 9\\text{ cm}$."
+            },
+            {
+                id: 18,
+                branch: "الهندسة المستوية",
+                question: "إذا كانت قوة النقطة $A$ بالنسبة للدائرة $M$ التي طول نصف قطرها $5\\text{ cm}$ تساوي $P_M(A) = 11$، فإن بُعد النقطة $A$ عن مركز الدائرة $M$ يساوي:",
+                options: [
+                    "$4\\text{ cm}$",
+                    "$6\\text{ cm}$",
+                    "$16\\text{ cm}$",
+                    "$36\\text{ cm}$"
+                ],
+                correct: 1,
+                explanation: "قانون قوة النقطة بالنسبة للدائرة: $P_M(A) = (AM)^2 - r^2$. بالتعويض: $11 = (AM)^2 - (5)^2 \\implies 11 = (AM)^2 - 25 \\implies (AM)^2 = 36 \\implies AM = 6\\text{ cm}$."
+            }
+        ];
+
+        // حالة التطبيق (State)
+        let currentIndex = 0;
+        let userAnswers = new Array(questionsData.length).fill(null);
+        let flaggedQuestions = new Set();
+        let timerSeconds = 45 * 60; // 45 دقيقة
+        let initialSeconds = 45 * 60;
+        let timerInterval = null;
+        let isTimerPaused = false;
+        let studentName = "";
+
+        // تهيئة الأيقونات عند التحميل
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            renderMath();
+        });
+
+        // دالة تشغيل مكتبة KaTeX لعرض التعبيرات الرياضية من اليسار لليمين
+        function renderMath(element = document.body) {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // بدء الامتحان
+        function startExam() {
+            const nameInput = document.getElementById("student-name").value.trim();
+            studentName = nameInput || "طالب أكاديمية الملط";
+
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.remove("hidden");
+            document.getElementById("header-timer-box").classList.remove("hidden");
+            document.getElementById("header-timer-box").classList.add("flex");
+
+            buildNavigator();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        // المؤقت الزمني
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (!isTimerPaused && timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                    if (timerSeconds === 0) {
+                        clearInterval(timerInterval);
+                        finishExam();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerEl = document.getElementById("timer-display");
+            timerEl.textContent = display;
+
+            if (timerSeconds <= 300) {
+                timerEl.classList.add("text-rose-400", "animate-pulse");
+            }
+        }
+
+        function toggleTimer() {
+            isTimerPaused = !isTimerPaused;
+            const icon = document.getElementById("timer-icon");
+            icon.setAttribute("data-lucide", isTimerPaused ? "play" : "pause");
+            lucide.createIcons();
+        }
+
+        // بناء شبكة التنقل السريع بين الأسئلة
+        function buildNavigator() {
+            const grid = document.getElementById("navigator-grid");
+            grid.innerHTML = "";
+            questionsData.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.id = `nav-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => loadQuestion(idx);
+                btn.className = "h-10 rounded-xl font-bold text-sm border transition-all flex items-center justify-center";
+                grid.appendChild(btn);
+            });
+            updateNavigatorStyles();
+        }
+
+        function updateNavigatorStyles() {
+            questionsData.forEach((_, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                let classes = "h-10 rounded-xl font-bold text-sm border transition-all flex items-center justify-center relative ";
+                if (idx === currentIndex) {
+                    classes += "bg-brand-600 text-white border-brand-600 ring-2 ring-brand-300 shadow-sm";
+                } else if (flaggedQuestions.has(idx)) {
+                    classes += "bg-amber-400 text-slate-900 border-amber-500";
+                } else if (userAnswers[idx] !== null) {
+                    classes += "bg-emerald-500 text-white border-emerald-600";
+                } else {
+                    classes += "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+                }
+                btn.className = classes;
+            });
+        }
+
+        // تحميل وعرض السؤال الحالي
+        function loadQuestion(index) {
+            currentIndex = index;
+            const q = questionsData[index];
+
+            // تحديث الشريط العلوي
+            document.getElementById("current-q-num").textContent = index + 1;
+            document.getElementById("total-q-num").textContent = questionsData.length;
+            document.getElementById("q-badge-number").textContent = index + 1;
+            
+            const branchBadge = document.getElementById("question-branch-badge");
+            branchBadge.textContent = q.branch;
+            if (q.branch === "الجبر") {
+                branchBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700";
+            } else if (q.branch === "حساب المثلثات") {
+                branchBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700";
+            } else {
+                branchBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+            }
+
+            // تحديث زر التحديد للمراجعة
+            const flagBtn = document.getElementById("flag-btn");
+            const flagText = document.getElementById("flag-text");
+            if (flaggedQuestions.has(index)) {
+                flagBtn.classList.add("bg-amber-100", "border-amber-400", "text-amber-800");
+                flagText.textContent = "محدد للمراجعة";
+            } else {
+                flagBtn.classList.remove("bg-amber-100", "border-amber-400", "text-amber-800");
+                flagText.textContent = "تحديد للمراجعة";
+            }
+
+            // عرض نص السؤال
+            const qContainer = document.getElementById("question-container");
+            qContainer.classList.remove("animate-fade-in");
+            void qContainer.offsetWidth; // إعادة تشغيل الأنيميشن
+            qContainer.classList.add("animate-fade-in");
+
+            document.getElementById("question-text").innerHTML = q.question;
+
+            // عرض الخيارات الأربعة
+            const optionsList = document.getElementById("options-list");
+            optionsList.innerHTML = "";
+            const letters = ["أ", "ب", "ج", "د"];
+
+            q.options.forEach((opt, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                const btn = document.createElement("button");
+                btn.onclick = () => selectOption(optIdx);
+                btn.className = `w-full text-right p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 group ${
+                    isSelected 
+                    ? "border-brand-600 bg-brand-50/70 shadow-sm" 
+                    : "border-slate-200 hover:border-brand-300 hover:bg-slate-50"
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 transition-colors ${
+                            isSelected ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600 group-hover:bg-brand-100 group-hover:text-brand-700"
+                        }">${letters[optIdx]}</span>
+                        <span class="text-base sm:text-lg font-bold text-slate-800">${opt}</span>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        isSelected ? "border-brand-600" : "border-slate-300"
+                    }">
+                        ${isSelected ? '<span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>' : ''}
+                    </div>
+                `;
+                optionsList.appendChild(btn);
+            });
+
+            // تحديث حالة أزرار السابق والتالي
+            document.getElementById("prev-btn").disabled = (index === 0);
+            const nextBtn = document.getElementById("next-btn");
+            if (index === questionsData.length - 1) {
+                nextBtn.innerHTML = `<span>إنهاء وتسليم</span><i data-lucide="check-circle" class="w-4 h-4"></i>`;
+                nextBtn.onclick = openSubmitModal;
+                nextBtn.className = "px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-md transition";
+            } else {
+                nextBtn.innerHTML = `<span>التالي</span><i data-lucide="chevron-left" class="w-4 h-4"></i>`;
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-brand-500/20 transition";
+            }
+
+            updateProgress();
+            updateNavigatorStyles();
+            lucide.createIcons();
+            renderMath(qContainer);
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            loadQuestion(currentIndex);
+        }
+
+        function toggleFlag() {
+            if (flaggedQuestions.has(currentIndex)) {
+                flaggedQuestions.delete(currentIndex);
+            } else {
+                flaggedQuestions.add(currentIndex);
+            }
+            loadQuestion(currentIndex);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) loadQuestion(currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questionsData.length - 1) loadQuestion(currentIndex + 1);
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById("answered-count").textContent = answered;
+            const percent = Math.round(((currentIndex + 1) / questionsData.length) * 100);
+            document.getElementById("progress-bar").style.width = `${percent}%`;
+        }
+
+        // نافذة تأكيد التسليم
+        function openSubmitModal() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const modalText = document.getElementById("modal-summary-text");
+            if (unanswered > 0) {
+                modalText.innerHTML = `تنبيه: لا يزال لديك <strong class="text-rose-600">${unanswered} أسئلة</strong> لم تقم بالإجابة عليها بعد. هل تريد تسليم الامتحان الآن أم العودة لإكمالها؟`;
+            } else {
+                modalText.innerHTML = `لقد قمت بالإجابة على جميع الأسئلة بنجاح (<strong class="text-emerald-600">18 / 18</strong>). هل أنت مستعد لعرض نتيجتك النهائية؟`;
+            }
+            const modal = document.getElementById("submit-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById("submit-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // إنهاء الامتحان وحساب النتائج
+        function finishExam() {
+            closeSubmitModal();
+            clearInterval(timerInterval);
+
+            document.getElementById("exam-screen").classList.add("hidden");
+            document.getElementById("header-timer-box").classList.add("hidden");
+            document.getElementById("results-screen").classList.remove("hidden");
+
+            let correctCount = 0;
+            const branchStats = {
+                "الجبر": { total: 0, correct: 0 },
+                "حساب المثلثات": { total: 0, correct: 0 },
+                "الهندسة المستوية": { total: 0, correct: 0 }
+            };
+
+            questionsData.forEach((q, idx) => {
+                branchStats[q.branch].total++;
+                if (userAnswers[idx] === q.correct) {
+                    correctCount++;
+                    branchStats[q.branch].correct++;
+                }
+            });
+
+            const total = questionsData.length;
+            const wrongCount = total - correctCount;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            // حساب الزمن المستغرق
+            const elapsed = initialSeconds - timerSeconds;
+            const elMins = Math.floor(elapsed / 60);
+            const elSecs = elapsed % 60;
+            document.getElementById("res-time-taken").textContent = `${String(elMins).padStart(2, '0')}:${String(elSecs).padStart(2, '0')}`;
+
+            // تحديث بيانات بطاقة النتيجة
+            document.getElementById("result-student-greeting").textContent = `نتيجة الطالب: ${studentName}`;
+            document.getElementById("res-correct-count").textContent = correctCount;
+            document.getElementById("res-wrong-count").textContent = wrongCount;
+            document.getElementById("res-percentage").textContent = `${percentage}%`;
+            document.getElementById("res-score-fraction").textContent = `${correctCount} / ${total}`;
+
+            let gradeText = "";
+            if (percentage >= 90) gradeText = "التقدير: ممتاز مع مرتبة الشرف 🏆";
+            else if (percentage >= 80) gradeText = "التقدير: جيد جداً 🌟";
+            else if (percentage >= 65) gradeText = "التقدير: جيد 👍";
+            else if (percentage >= 50) gradeText = "التقدير: مقبول (تحتاج لمزيد من المراجعة) 📚";
+            else gradeText = "التقدير: دون المستوى (راجع الدروس وحاول مجدداً) 💪";
+            document.getElementById("result-grade-badge").textContent = gradeText;
+
+            // عرض تحليل الفروع
+            const analyticsContainer = document.getElementById("branch-analytics");
+            analyticsContainer.innerHTML = "";
+            Object.entries(branchStats).forEach(([branchName, stat]) => {
+                const pct = Math.round((stat.correct / stat.total) * 100);
+                const colorClass = pct >= 75 ? "bg-emerald-500" : (pct >= 50 ? "bg-amber-500" : "bg-rose-500");
+                analyticsContainer.innerHTML += `
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                        <div class="flex items-center justify-between font-extrabold text-sm text-slate-800 mb-2">
+                            <span>${branchName}</span>
+                            <span dir="ltr" class="text-brand-600">${stat.correct}/${stat.total} (${pct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div class="${colorClass} h-2.5 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            renderReviewList("all");
+            lucide.createIcons();
+            window.scrollTo({ top: document.getElementById("almalt-exam-widget").offsetTop - 20, behavior: 'smooth' });
+        }
+
+        // عرض قائمة المراجعة التفصيلية
+        function renderReviewList(filter) {
+            const list = document.getElementById("review-list");
+            list.innerHTML = "";
+            const letters = ["أ", "ب", "ج", "د"];
+
+            questionsData.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+
+                if (filter === "wrong" && isCorrect) return;
+
+                const statusBadge = isCorrect
+                    ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> إجابة صحيحة</span>`
+                    : `<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 flex items-center gap-1"><i data-lucide="x" class="w-3.5 h-3.5"></i> ${userAns === null ? "لم يُجب" : "إجابة خاطئة"}</span>`;
+
+                const card = document.createElement("div");
+                card.className = `p-5 rounded-2xl border-2 ${isCorrect ? "border-emerald-200 bg-emerald-50/20" : "border-rose-200 bg-rose-50/20"}`;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-slate-800 text-white font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                            <span class="text-xs font-bold text-slate-500">${q.branch}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <div class="text-base sm:text-lg font-bold text-slate-900 mb-4">${q.question}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 text-sm">
+                        <div class="p-3 rounded-xl bg-white border ${isCorrect ? "border-emerald-400" : "border-rose-300"}">
+                            <span class="text-xs text-slate-500 block mb-1">إجابتك:</span>
+                            <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-700"}">
+                                ${userAns !== null ? `(${letters[userAns]}) ${q.options[userAns]}` : "لم تقم باختيار إجابة"}
+                            </span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-300">
+                            <span class="text-xs text-emerald-700 block mb-1">الإجابة الصحيحة:</span>
+                            <span class="font-bold text-emerald-900">(${letters[q.correct]}) ${q.options[q.correct]}</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-brand-700">خطوات الحل: </strong>${q.explanation}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            if (list.innerHTML === "") {
+                list.innerHTML = `<div class="text-center p-8 bg-emerald-50 rounded-2xl text-emerald-800 font-bold">ممتاز! لا توجد أي أخطاء لعرضها، جميع إجاباتك صحيحة.</div>`;
+            }
+
+            lucide.createIcons();
+            renderMath(list);
+        }
+
+        function filterReview(type) {
+            const btnAll = document.getElementById("filter-all");
+            const btnWrong = document.getElementById("filter-wrong");
+            if (type === "all") {
+                btnAll.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white transition";
+                btnWrong.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-rose-50 transition";
+            } else {
+                btnWrong.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white transition";
+                btnAll.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition";
+            }
+            renderReviewList(type);
+        }
+
+        // إعادة الامتحان
+        function resetExam() {
+            currentIndex = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+            flaggedQuestions.clear();
+            timerSeconds = initialSeconds;
+            isTimerPaused = false;
+            document.getElementById("timer-display").classList.remove("text-rose-400", "animate-pulse");
+            updateTimerDisplay();
+
+            document.getElementById("results-screen").classList.add("hidden");
+            document.getElementById("start-screen").classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+```
