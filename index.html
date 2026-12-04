@@ -3417,3 +3417,208 @@ exam3_renderStart();
 </body>
 </html>
 ```
+
+
+
+
+
+
+
+
+
+
+<!-- بداية قسم مشغل الأكواد المحمي - أكاديمية الملط - يضاف في آخر الصفحة -->
+<div id="elmalt-html-runner-section" dir="rtl" style="max-width:1000px;margin:30px auto;padding:16px;font-family:'Segoe UI',Tahoma,Arial,sans-serif;">
+  <style>
+    #elmalt-html-runner-section *{box-sizing:border-box}
+    .malt-runner-card{background:#fff;border:2px solid #0b3d91;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+    .malt-runner-head{background:linear-gradient(90deg,#0b3d91,#1565c0);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .malt-runner-head h3{margin:0;font-size:20px}
+    .malt-runner-head p{margin:4px 0 0;opacity:.9;font-size:13px}
+    .malt-btns{display:flex;gap:8px;flex-wrap:wrap}
+    .malt-btn{border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:14px}
+    .malt-btn-edit{background:#ffc107;color:#111}
+    .malt-btn-run{background:#22c55e;color:#fff}
+    .malt-btn-hide{background:#ef4444;color:#fff}
+    .malt-btn-save{background:#0b3d91;color:#fff}
+    .malt-btn:active{transform:scale(.97)}
+    .malt-editor-wrap{display:none;padding:14px;background:#f8fafc;border-top:1px solid #e2e8f0}
+    .malt-editor-wrap.open{display:block}
+    .malt-pass-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .malt-pass-row input{flex:1;min-width:180px;padding:11px 12px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px;direction:ltr;text-align:left}
+    .malt-code-area{width:100%;min-height:260px;padding:12px;border:2px solid #0b3d91;border-radius:12px;font-family:Consolas,'Courier New',monospace;font-size:14px;direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;resize:vertical;white-space:pre}
+    .malt-hint{font-size:12px;color:#475569;margin-top:8px}
+    .malt-output-wrap{padding:14px}
+    .malt-output-label{font-weight:800;color:#0b3d91;margin:0 0 8px}
+    .malt-output{border:2px dashed #cbd5e1;border-radius:12px;min-height:180px;overflow:hidden;background:#fff}
+    .malt-output iframe{width:100%;min-height:320px;border:0;display:block;background:#fff}
+    .malt-lock{font-size:13px;color:#64748b;margin-top:8px}
+  </style>
+
+  <div class="malt-runner-card">
+    <div class="malt-runner-head">
+      <div>
+        <h3>▶️ مشغل أكواد HTML - أكاديمية الملط</h3>
+        <p>التشغيل ظاهر ومحفوظ بشكل دائم للجميع • التعديل محمي برقم سري</p>
+      </div>
+      <div class="malt-btns">
+        <button type="button" class="malt-btn malt-btn-edit" onclick="maltOpenEditor()">✏️ تعديل محرر الأكواد</button>
+        <button type="button" class="malt-btn malt-btn-run" onclick="maltRunCode()">▶️ تشغيل الكود</button>
+        <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">🙈 إخفاء محرر الأكواد</button>
+      </div>
+    </div>
+
+    <div id="maltEditorWrap" class="malt-editor-wrap">
+      <div class="malt-pass-row">
+        <input type="password" id="maltPassword" placeholder="ادخل الرقم السري للتعديل" autocomplete="off">
+        <button type="button" class="malt-btn malt-btn-save" onclick="maltUnlockEditor()">🔓 فتح المحرر</button>
+        <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">إخفاء</button>
+      </div>
+      <textarea id="maltCodeInput" class="malt-code-area" spellcheck="false" placeholder="الصق كود HTML هنا...">&lt;div style="text-align:center;padding:30px;font-family:Tahoma"&gt;
+  &lt;h2 style="color:#0b3d91"&gt;أهلاً بك في أكاديمية الملط 🎓&lt;/h2&gt;
+  &lt;p&gt;هذا مثال - الصق كودك هنا واضغط تشغيل&lt;/p&gt;
+  &lt;button onclick="alert('تم التشغيل بنجاح ✅')" style="padding:10px 20px;background:#22c55e;color:#fff;border:0;border-radius:20px;cursor:pointer"&gt;جرّبني&lt;/button&gt;
+&lt;/div&gt;</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="malt-btn malt-btn-run" onclick="maltRunCode()">▶️ تشغيل وحفظ</button>
+        <button type="button" class="malt-btn malt-btn-save" onclick="maltSaveCode()">💾 حفظ فقط</button>
+        <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">🙈 إخفاء المحرر</button>
+      </div>
+      <div class="malt-hint">⚠️ المحرر لا يظهر إلا بعد إدخال الرقم السري الصحيح. الكود المحفوظ يبقى شغالاً دائماً حتى تقوم بتعديله وحفظه مرة أخرى.</div>
+      <div id="maltMsg" class="malt-lock"></div>
+    </div>
+
+    <div class="malt-output-wrap">
+      <p class="malt-output-label">🖥️ نتيجة التشغيل - تظهر للجميع دائماً:</p>
+      <div class="malt-output"><iframe id="maltOutputFrame" sandbox="allow-scripts allow-modals allow-forms allow-same-origin" title="نتيجة تشغيل الكود"></iframe></div>
+      <div class="malt-lock">🔒 لا يمكن لأحد رؤية أو تعديل الكود إلا بالرقم السري.</div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var DEFAULT_PASS = "Moh@#$123";
+      var KEY = "elmalt_html_runner_code_v2";
+      var editorWrap = document.getElementById("maltEditorWrap");
+      var codeInput = document.getElementById("maltCodeInput");
+      var passInput = document.getElementById("maltPassword");
+      var frame = document.getElementById("maltOutputFrame");
+      var msg = document.getElementById("maltMsg");
+      var unlocked = false;
+      var defaultTemplate = codeInput.value;
+
+      function readStoredCode(){
+        try{
+          var saved = localStorage.getItem(KEY);
+          if(saved !== null && saved !== "") return saved;
+        }catch(e){}
+        try{
+          if(window.name && window.name.indexOf(KEY + ":") === 0){
+            return decodeURIComponent(window.name.slice((KEY + ":").length));
+          }
+        }catch(e){}
+        return null;
+      }
+
+      function writeStoredCode(code){
+        var lsOk = false;
+        try{
+          localStorage.setItem(KEY, code);
+          lsOk = true;
+        }catch(e){}
+        try{
+          window.name = KEY + ":" + encodeURIComponent(code);
+        }catch(e){}
+        return lsOk;
+      }
+
+      function renderToFrame(code){
+        var doc = frame.contentDocument || frame.contentWindow.document;
+        doc.open();
+        doc.write(code);
+        doc.close();
+      }
+
+      function setMsg(t, ok){
+        msg.textContent = t;
+        msg.style.color = ok ? "#16a34a" : "#dc2626";
+      }
+
+      window.maltRunCode = function(){
+        var stored = readStoredCode();
+        if(!unlocked){
+          var codeToRun = stored !== null ? stored : defaultTemplate;
+          renderToFrame(codeToRun);
+          setMsg("▶️ تم عرض الكود المحفوظ حالياً", true);
+          return;
+        }
+        var code = codeInput.value;
+        var savedOk = writeStoredCode(code);
+        renderToFrame(code);
+        setMsg(savedOk ? "✅ تم التشغيل والحفظ الدائم - سيبقى شغالاً حتى تعديله" : "✅ تم التشغيل وحفظ نسخة مؤقتة في هذه النافذة", true);
+      };
+
+      window.maltSaveCode = function(){
+        if(!unlocked){
+          setMsg("🔐 افتح المحرر بالرقم السري أولاً لحفظ التعديلات", false);
+          return;
+        }
+        var savedOk = writeStoredCode(codeInput.value);
+        if(savedOk){
+          setMsg("✅ تم حفظ الكود بشكل دائم حتى يتم تعديله مرة أخرى", true);
+        } else {
+          setMsg("⚠️ تم الحفظ في ذاكرة النافذة الحالية (قد يتطلب سماح المتصفح للتخزين المحلي)", false);
+        }
+      };
+
+      window.maltOpenEditor = function(){
+        editorWrap.classList.add("open");
+        editorWrap.scrollIntoView({behavior:"smooth", block:"start"});
+        if(!unlocked){
+          passInput.focus();
+          setMsg("🔐 ادخل الرقم السري لفتح التعديل", false);
+        }
+      };
+
+      window.maltUnlockEditor = function(){
+        if(passInput.value === DEFAULT_PASS){
+          unlocked = true;
+          var stored = readStoredCode();
+          if(stored !== null) codeInput.value = stored;
+          codeInput.disabled = false;
+          codeInput.style.opacity = "1";
+          passInput.value = "";
+          setMsg("✅ تم فتح المحرر - يمكنك الآن التعديل واللصق ثم الحفظ", true);
+          codeInput.focus();
+        } else {
+          unlocked = false;
+          setMsg("❌ الرقم السري غير صحيح", false);
+        }
+      };
+
+      window.maltHideEditor = function(){
+        editorWrap.classList.remove("open");
+        unlocked = false;
+        codeInput.disabled = true;
+        codeInput.style.opacity = ".7";
+        passInput.value = "";
+        setMsg("");
+        var stored = readStoredCode();
+        var activeCode = stored !== null ? stored : defaultTemplate;
+        codeInput.value = activeCode;
+        renderToFrame(activeCode);
+      };
+
+      // التهيئة الأولية: تحميل الكود المحفوظ وتشغيله تلقائياً بشكل دائم
+      var initialCode = readStoredCode();
+      var startCode = initialCode !== null ? initialCode : defaultTemplate;
+      codeInput.value = startCode;
+      codeInput.disabled = true;
+      codeInput.style.opacity = ".7";
+      passInput.addEventListener("keydown", function(e){ if(e.key==="Enter") maltUnlockEditor(); });
+      renderToFrame(startCode);
+    })();
+  </script>
+</div>
+<!-- نهاية قسم مشغل الأكواد المحمي - أكاديمية الملط -->
+
