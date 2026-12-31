@@ -1,1 +1,572 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الملط للرياضيات - أ. محمد الملط | 2026 EdTech & AI</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+    
+    
+    
+    
+
+    
+    
+    
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {I've
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            deepSpace: '#040711',
+                            cardBg: '#0b1121',
+                            accentSky: '#38bdf8'
+                        },
+                        academy: {
+                            card: '#0e1526',
+                            screen: '#050811',
+                            btn: '#192338',
+                            btnHover: '#24324f',
+                            sci: '#111a2e',
+                            sciHover: '#1b2845'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif'],
+                        fredoka: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #040711;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            top: 0 !important;
+        }
+
+        /* إخفاء شريط ترجمة جوجل */
+        .goog-te-banner-frame, .skiptranslate {
+            display: none !important;
+        }
+
+        /* خلفية شبكية هندسية عميقة */
+        .bg-cosmic-math {
+            background-color: #040711;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* رموز والمعادلات العائمة */
+        .math-symbols-bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .math-symbol {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            animation: floatFormula 18s linear infinite;
+            user-select: none;
+            text-shadow: 0 0 12px currentColor;
+        }
+
+        @keyframes floatFormula {
+            0% { transform: translateY(105vh) rotate(-4deg) scale(0.95); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(-12vh) rotate(6deg) scale(1.05); opacity: 0; }
+        }
+        
+        
+        
+        
+        
+        
+
+        /* الأشرطة الإخبارية المتحركة */
+        @keyframes marqueeRtl {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes marqueeLtr {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-marquee-1 {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeRtl 30s linear infinite;
+        }
+        .animate-marquee-2 {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeRtl 36s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee-1,
+        .marquee-container:hover .animate-marquee-2 {
+            animation-play-state: paused;
+        }
+
+        /* بطاقة الشعار التوليدي المتلألئ */
+        
+       
+       
+       
+       
+       
+       
+       
+       
+   
+
+          /* تنسيق حقل الإحصاء النشط */
+        .active-input {
+            border-color: #f97316 !important;
+            background-color: #271710 !important;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25) !important;
+        }
+
+        .key-btn, .calc-btn {
+            transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .key-btn:active, .calc-btn:active {
+            transform: scale(0.94);
+        }
+
+        .math-ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .calc-screen-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+        .calc-screen-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+
+        /* تنسيقات ساعة الأطفال التفاعلية */
+        .kids-clock-section {
+            font-family: 'Fredoka', 'Cairo', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .clock-wrapper {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            touch-action: none;
+        }
+        @media (min-width: 480px) {
+            .clock-wrapper { width: 290px; height: 290px; }
+        }
+        .clock-face {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fffdf7;
+            border: 10px solid #0284c7;
+            box-shadow: inset 0 0 18px rgba(2, 132, 199, 0.14), 0 10px 25px rgba(2, 132, 199, 0.35), 0 0 0 4px #7dd3fc;
+            position: relative;
+        }
+        .hour-number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            padding: 20px;
+            pointer-events: none;
+        }
+        @media (min-width: 480px) {
+            .hour-number { font-size: 1.7rem; padding: 22px; }
+        }
+        .hour-number span { display: inline-block; }
+        .minute-helper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 3px;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .minute-helper span {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #2563eb;
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 9999px;
+            padding: 0 4px;
+            line-height: 1.2;
+        }
+        .tick {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .tick::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 5px;
+            background: #94a3b8;
+            border-radius: 2px;
+        }
+        .tick.major::after {
+            width: 3px;
+            height: 9px;
+            background: #0284c7;
+        }
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            border-radius: 9999px;
+            cursor: grab;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hand:active, .hand.dragging { cursor: grabbing; transition: none; }
+        .hour-hand {
+            width: 12px;
+            height: 27%;
+            background: linear-gradient(to top, #dc2626, #ef4444);
+            margin-left: -6px;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+            border: 2px solid #ffffff;
+        }
+        .minute-hand {
+            width: 9px;
+            height: 38%;
+            background: linear-gradient(to top, #1d4ed8, #2563eb);
+            margin-left: -4.5px;
+            z-index: 12;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+            border: 2px solid #ffffff;
+        }
+        .hand::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            bottom: 0;
+            left: -18px;
+            right: -18px;
+        }
+        .center-cap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            transform: translate(-50%, -50%);
+            background: #f59e0b;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            z-index: 20;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+        .btn-push {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.25);
+        }
+        .btn-push:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-cosmic-math selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- خلفية المعادلات والرموز العائمة -->
+    <div class="math-symbols-bg" id="mathBg"></div>
+
+    <!-- 1. الشريط العلوي: تبديل اللغات + عداد الزوار المباشر -->
+    <div class="relative z-30 w-full flex flex-wrap justify-between items-center gap-2 px-4 py-2.5 bg-slate-950/95 border-b border-amber-500/30">
+        <div class="flex items-center gap-2">
+            <select id="maltLangSelect" onchange="changeLanguage(this.value)" class="bg-slate-900 text-amber-400 border border-amber-500/40 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold outline-none cursor-pointer shadow-md hover:border-amber-400 transition">
+                <option value="ar" selected>🇪🇬 العربية - Arabic - Arabe</option>
+                <option value="en">🇬🇧 English - English - Anglais</option>
+                <option value="fr">🇫🇷 Français - French - Français</option>
+            </select>
+            <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-sky-500/10 text-sky-400 border border-sky-500/30 px-2.5 py-1 rounded-lg font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> AI &amp; GEOGEBRA POWERED
+            </span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-slate-900/90 px-3.5 py-1.5 rounded-xl border border-amber-500/30 text-xs sm:text-sm">
+            <i class="fa-solid fa-users text-amber-400"></i>
+            <span class="text-amber-400 font-bold" data-i18n="visitorsLabel">إجمالي زوار الموقع:</span>
+            <span id="visitor-count" class="text-white font-mono font-extrabold bg-amber-500/20 px-2 py-0.5 rounded text-amber-300">1,251</span>
+        </div>
+    </div>
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- 2. شريطان إخباريان متطوران (Dual Marquee Tickers) -->
+    <div class="relative z-20 w-full bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 text-white border-b border-cyan-500/30 overflow-hidden py-2">
+        <div class="marquee-container relative flex items-center h-6">
+            <div class="animate-marquee-1 text-xs sm:text-sm font-bold tracking-wide flex items-center gap-10">
+                <span class="text-amber-300">✨ مع تحياتي الأستاذ محمد عبدالمنعم الملط - معلم خبير الرياضيات - خبير الذكاء الاصطناعي - حفيد أينشتاين ✨</span>
+                <span class="text-cyan-300 font-mono">⚡ [ ACADEMY OF EL-MALT • MATHEMATICS &amp; AI ] ⚡</span>
+                <span class="text-emerald-300">✨ مع تحياتي الأستاذ محمد عبدالمنعم الملط - معلم خبير الرياضيات - خبير الذكاء الاصطناعي - حفيد أينشتاين ✨</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="relative z-20 w-full bg-slate-900/90 text-slate-200 border-b border-amber-500/25 overflow-hidden py-1.5">
+        <div class="marquee-container relative flex items-center h-6">
+            <div class="animate-marquee-2 text-xs sm:text-sm font-semibold flex items-center gap-12">
+                <span class="text-sky-300">🌌 «الرياضيات لغة استخدمها الله لكتابة الكون» — جاليليو جاليلي</span>
+                <span class="text-amber-300">🧠 «التفكير الرياضي ليس مجرد أرقام، بل هو تنظيم للعقل وحل للمشكلات»</span>
+                <span class="text-fuchsia-300 font-mono">∞ e^(iπ) + 1 = 0 • φ = 1.6180339887...</span>
+                <span class="text-sky-300">🌌 «الرياضيات لغة استخدمها الله لكتابة الكون»</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. الساعة الرقمية والتاريخ المباشر -->
+    <header class="relative z-20 w-full py-3 px-4 flex justify-center items-center bg-slate-950/60 backdrop-blur-md border-b border-white/10">
+        <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-5 bg-slate-900/85 px-6 py-2 rounded-2xl border border-sky-500/30 shadow-[0_0_25px_rgba(56,189,248,0.15)]">
+            <div class="flex items-center gap-2 math-ltr">
+                <i class="fa-regular fa-clock text-sky-400 text-sm"></i>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="hours">12</span>
+                <span class="font-orbitron text-lg text-rose-500 animate-pulse">:</span>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="minutes">00</span>
+                <span class="font-orbitron text-lg text-rose-500 animate-pulse">:</span>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="seconds">00</span>
+                <span class="font-orbitron text-[11px] font-bold px-2 py-0.5 bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded" id="period">AM</span>
+            </div>
+            <span class="hidden sm:inline text-slate-700">|</span>
+            <div class="font-roboto text-xs font-medium text-slate-300 tracking-wider math-ltr" id="date-latin">Loading Date...</div>
+        </div>
+    </header>
+
+    
+
+            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الجبر | الصف الثالث الإعدادي | ترم أول | نموذج وزارة</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a}
+header{background:linear-gradient(135deg,#0b3d91,#0ea5e9);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:24px} header p{margin:8px 0 0;opacity:.95}
+.wrap{max-width:900px;margin:18px auto;padding:0 14px 30px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.08);margin-bottom:14px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.badge{background:#e0f2fe;color:#075985;padding:7px 12px;border-radius:999px;font-weight:700}
+input[type=text]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.q{margin-bottom:16px}
+.q-head{display:flex;gap:10px;align-items:start}
+.num{background:#0b3d91;color:#fff;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.q-text{font-size:19px;font-weight:700;line-height:1.8}
+.math{direction:ltr;display:inline-block;unicode-bidi:isolate;font-family:'Times New Roman',serif;font-size:20px;background:#f8fafc;padding:2px 8px;border-radius:6px}
+.opts{margin-top:12px;display:grid;gap:10px}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid #e2e8f0;border-radius:12px;padding:12px;cursor:pointer;font-size:18px}
+.opt:hover{border-color:#0ea5e9;background:#f0f9ff}
+.opt input{width:20px;height:20px;accent-color:#0b3d91}
+.opt b{direction:ltr;display:inline-block;font-family:'Times New Roman',serif;font-size:19px}
+button{border:0;border-radius:12px;padding:14px 22px;font-size:18px;font-weight:800;cursor:pointer}
+.btn-main{background:#0b3d91;color:#fff;width:100%}
+.btn-gold{background:#f59e0b;color:#111;width:100%}
+.result{display:none;text-align:center}
+.score{font-size:42px;font-weight:900;color:#0b3d91}
+.stars{font-size:34px;letter-spacing:6px}
+.correct{border-color:#16a34a!important;background:#f0fdf4!important}
+.wrong{border-color:#dc2626!important;background:#fef2f2!important}
+.explain{background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:10px;margin-top:10px;line-height:1.7}
+.hidden{display:none}
+.timer{position:sticky;top:10px;z-index:10;background:#111827;color:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:800}
+
+</style>
+</head>
+<body>
+<header>
+<h1>اختبار الجبر - الصف الثالث الإعدادي</h1>
+<p>الفصل الدراسي الأول | نموذج محاكاة لاختبار الوزارة | شامل كل المنهج</p>
+</header>
+<div class="wrap">
+<div class="timer" id="timer">الوقت المتبقي: 40 : 00</div>
+<div class="card">
+<div class="meta"><span class="badge">⏱ الزمن: 40 دقيقة</span><span class="badge">✍️ 20 سؤال اختيار من متعدد</span><span class="badge">⭐ الدرجة: 20</span></div>
+<p style="line-height:1.8">اكتب اسمك، ثم أجب عن جميع الأسئلة. اختر إجابة واحدة لكل سؤال. بعد التسليم ستظهر درجتك والإجابات الصحيحة والشرح.</p>
+<input type="text" id="studentName" placeholder="اكتب اسم الطالب هنا...">
+</div>
+<div id="questions"></div>
+<div class="card"><button class="btn-main" onclick="submitExam()">تسليم الاختبار وعرض النتيجة ✅</button>
+<p style="text-align:center;color:#64748b">أكاديمية الملط | رياضيات</p></div>
+<div class="card result" id="result"></div>
+</div>
+<script>
+const questions=[
+{q:"إذا كان <span class=math>X = {1,2}</span> ، <span class=math>Y = {a,b}</span> فإن عدد عناصر <span class=math>X × Y</span> يساوي:",o:["2","3","4","6"],a:2,ex:"عدد العناصر = 2 × 2 = 4"},
+{q:"إذا كان <span class=math>n(A)=3</span> ، <span class=math>n(B)=4</span> فإن <span class=math>n(A × B)</span> يساوي:",o:["7","12","16","1"],a:1,ex:"3 × 4 = 12"},
+{q:"العلاقة التي تمثل دالة من <span class=math>{(1,2),(2,3),(1,4)}</span> هي:",o:["ليست دالة","دالة","دالة ثابتة","دالة تربيعية"],a:0,ex:"العنصر 1 ظهر مرتين بقيمتين مختلفتين، إذن ليست دالة."},
+{q:"مجال الدالة <span class=math>f(x)=x+2</span> حيث <span class=math>x ∈ {1,2,3}</span> هو:",o:["{3,4,5}","{1,2,3}","{2,3,4}","{0,1,2}"],a:1,ex:"المجال هو مجموعة قيم x المعطاة."},
+{q:"إذا كانت <span class=math>f(x)=2x-1</span> فإن <span class=math>f(3)</span> يساوي:",o:["5","6","4","7"],a:0,ex:"f(3)=2×3-1=5"},
+{q:"إذا كانت <span class=math>f(x)=x²</span> فإن <span class=math>f(-2)</span> يساوي:",o:["-4","4","2","-2"],a:1,ex:"(-2)² = 4"},
+{q:"مجموعة أصفار الدالة <span class=math>f(x)=x-5</span> هي:",o:["{0}","{5}","{-5}","{1}"],a:1,ex:"x-5=0 ⇒ x=5"},
+{q:"مجموعة أصفار الدالة <span class=math>f(x)=x²-9</span> هي:",o:["{3}","{-3}","{3,-3}","{9}"],a:2,ex:"x²=9 ⇒ x=3 أو x=-3"},
+{q:"مجموعة أصفار الدالة <span class=math>f(x)=x²-5x+6</span> هي:",o:["{2,3}","{1,6}","{-2,-3}","{2,-3}"],a:0,ex:"(x-2)(x-3)=0 ⇒ x=2 أو 3"},
+{q:"إذا كانت مجموعة أصفار <span class=math>f(x)=x²+bx+8</span> هي <span class=math>{2,4}</span> فإن <span class=math>b</span> تساوي:",o:["6","-6","8","-8"],a:1,ex:"مجموع الجذرين = -b ⇒ 6=-b ⇒ b=-6"},
+{q:"الدالة <span class=math>f(x)=x²-4x+3</span> هي دالة:",o:["خطية","تربيعية","ثابتة","كسرية"],a:1,ex:"أعلى أس لـ x هو 2"},
+{q:"رأس منحنى الدالة <span class=math>f(x)=x²-2x+1</span> عند:",o:["(1,0)","(0,1)","(-1,0)","(1,1)"],a:0,ex:"f(x)=(x-1)² ⇒ الرأس (1,0)"},
+{q:"معادلة محور تماثل منحنى <span class=math>f(x)=x²-4x</span> هي:",o:["x=0","x=2","x=4","x=-2"],a:1,ex:"x = -b/2a = 4/2 = 2"},
+{q:"القيمة الصغرى للدالة <span class=math>f(x)=x²+2x+2</span> هي:",o:["0","1","2","-1"],a:1,ex:"f(x)=(x+1)²+1 ⇒ الصغرى = 1"},
+{q:"إذا كان <span class=math>f(x)=3x+2</span> ، <span class=math>g(x)=x-1</span> فإن <span class=math>(f+g)(2)</span> يساوي:",o:["9","8","10","7"],a:0,ex:"f(2)=8 ، g(2)=1 ⇒ المجموع = 9"},
+{q:"ناتج <span class=math>(x+2)(x-3)</span> يساوي:",o:["x²-x-6","x²+x-6","x²-5x-6","x²+5x+6"],a:0,ex:"x²-3x+2x-6 = x²-x-6"},
+{q:"إذا كان <span class=math>x²=16</span> فإن <span class=math>x</span> تساوي:",o:["4 فقط","-4 فقط","4 أو -4","16"],a:2,ex:"الجذر التربيعي له قيمتان."},
+{q:"حاصل ضرب جذري المعادلة <span class=math>x²-5x+6=0</span> يساوي:",o:["5","6","-5","-6"],a:1,ex:"حاصل الضرب = c/a = 6"},
+{q:"مجموع جذري المعادلة <span class=math>x²+3x-4=0</span> يساوي:",o:["3","-3","4","-4"],a:1,ex:"المجموع = -b/a = -3"},
+{q:"إذا كانت الدالة <span class=math>f(x)=ax²</span> تمر بالنقطة <span class=math>(2,8)</span> فإن <span class=math>a</span> تساوي:",o:["1","2","4","8"],a:1,ex:"8 = a×4 ⇒ a=2"}
+];
+let container=document.getElementById('questions');
+questions.forEach((item,i)=>{
+ let div=document.createElement('div'); div.className='card q';
+ div.innerHTML=`<div class="q-head"><div class="num">${i+1}</div><div class="q-text">${item.q}</div></div><div class="opts">`+item.o.map((op,j)=>`<label class="opt" id="opt-${i}-${j}"><input type="radio" name="q${i}" value="${j}"><b>${op}</b></label>`).join('')+`</div><div class="explain hidden" id="ex-${i}">💡 ${item.ex}</div>`;
+ container.appendChild(div);
+});
+let time=40*60; let timerEl=document.getElementById('timer');
+let iv=setInterval(()=>{time--; let m=Math.floor(time/60), s=time%60; timerEl.textContent=`الوقت المتبقي: ${m} : ${String(s).padStart(2,'0')}`; if(time<=0){clearInterval(iv); submitExam();}},1000);
+function submitExam(){
+ let score=0; let unanswered=0;
+ window.lastAnswers=[];
+ questions.forEach((item,i)=>{
+   let sel=document.querySelector(`input[name="q${i}"]:checked`);
+   if(!sel) unanswered++;
+   else if(parseInt(sel.value)===item.a) score++;
+   let tmp=document.createElement('div'); tmp.innerHTML=item.q; let qText=tmp.innerText.trim();
+   window.lastAnswers.push({q:qText, student: sel? item.o[parseInt(sel.value)] : 'لم يجب', correct: item.o[item.a], ok: !!(sel && parseInt(sel.value)===item.a)});
+   item.o.forEach((op,j)=>{ let el=document.getElementById(`opt-${i}-${j}`); if(j===item.a) el.classList.add('correct'); else if(sel && parseInt(sel.value)===j) el.classList.add('wrong'); });
+   document.getElementById(`ex-${i}`).classList.remove('hidden');
+ });
+ window.lastScore=score; window.lastUnanswered=unanswered;
+ let name=document.getElementById('studentName').value||'طالب';
+ let stars='⭐'.repeat(Math.max(1,Math.round(score/4)));
+ let res=document.getElementById('result'); res.style.display='block';
+ res.innerHTML=`<h2>نتيجة ${name}</h2><div class="score">${score} / 20</div><div class="stars">${stars}</div><p style="font-size:20px;font-weight:700">${score>=17?'ممتاز 👏':score>=14?'جيد جدًا 👍':score>=10?'جيد، محتاج مراجعة بسيطة':'محتاج مذاكرة ومراجعة مع المستر'}</p><p>عدد الأسئلة غير المجاب عنها: ${unanswered}</p><button class="btn-gold" onclick="writeResult()">كتابة النتيجة ✍️</button><div id="writtenResult" style="display:none;margin-top:14px;background:#f8fafc;border:2px dashed #0b3d91;border-radius:12px;padding:14px;text-align:right;line-height:2.1;font-size:18px"></div><button id="copyBtn" style="display:none;margin-top:10px" class="btn-main" onclick="copyResult()">نسخ النتيجة 📋</button>`;
+ window.scrollTo({top:res.offsetTop-20,behavior:'smooth'});
+}
+function writeResult(){
+ let name=document.getElementById('studentName').value||'طالب';
+ let s=window.lastScore||0;
+ let grade=s>=17?'ممتاز':s>=14?'جيد جدًا':s>=10?'جيد':'محتاج مراجعة';
+ let today=new Date().toLocaleDateString('ar-EG');
+ let txt='أكاديمية الملط - رياضيات<br>اختبار الجبر - الصف الثالث الإعدادي - ترم أول<br>اسم الطالب: '+name+'<br>التاريخ: '+today+'<br>النتيجة: '+s+' من 20<br>التقدير: '+grade+'<br>النسبة: '+Math.round(s/20*100)+'%<br><hr><b>تفاصيل الأسئلة:</b><br>';
+ (window.lastAnswers||[]).forEach((it,i)=>{
+   txt+='<br><b>السؤال '+(i+1)+':</b> '+it.q+'<br>';
+   if(it.ok){ txt+='النتيجة: ✅ صحيح<br>إجابتك: '+it.student+'<br>'; }
+   else if(it.student==='لم يجب'){ txt+='النتيجة: ❌ خطأ - لم يجب<br>الجواب الصحيح: '+it.correct+'<br>'; }
+   else { txt+='النتيجة: ❌ خطأ<br>إجابتك: '+it.student+'<br>الجواب الصحيح: '+it.correct+'<br>'; }
+ });
+ let box=document.getElementById('writtenResult');
+ box.innerHTML=txt; box.style.display='block';
+ document.getElementById('copyBtn').style.display='block';
+}
+function copyResult(){
+ let txt=document.getElementById('writtenResult').innerText;
+ if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ النتيجة ✅')); }
+ else { alert(txt); }
+}
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
+
+
+
+
+
+
