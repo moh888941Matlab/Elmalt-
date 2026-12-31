@@ -1,1 +1,597 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الملط للرياضيات - أ. محمد الملط | 2026 EdTech & AI</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+    
+    
+    
+    
+
+    
+    
+    
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {I've
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            deepSpace: '#040711',
+                            cardBg: '#0b1121',
+                            accentSky: '#38bdf8'
+                        },
+                        academy: {
+                            card: '#0e1526',
+                            screen: '#050811',
+                            btn: '#192338',
+                            btnHover: '#24324f',
+                            sci: '#111a2e',
+                            sciHover: '#1b2845'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif'],
+                        fredoka: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #040711;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            top: 0 !important;
+        }
+
+        /* إخفاء شريط ترجمة جوجل */
+        .goog-te-banner-frame, .skiptranslate {
+            display: none !important;
+        }
+
+        /* خلفية شبكية هندسية عميقة */
+        .bg-cosmic-math {
+            background-color: #040711;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* رموز والمعادلات العائمة */
+        .math-symbols-bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .math-symbol {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            animation: floatFormula 18s linear infinite;
+            user-select: none;
+            text-shadow: 0 0 12px currentColor;
+        }
+
+        @keyframes floatFormula {
+            0% { transform: translateY(105vh) rotate(-4deg) scale(0.95); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(-12vh) rotate(6deg) scale(1.05); opacity: 0; }
+        }
+        
+        
+        
+        
+        
+        
+
+        /* الأشرطة الإخبارية المتحركة */
+        @keyframes marqueeRtl {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes marqueeLtr {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-marquee-1 {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeRtl 30s linear infinite;
+        }
+        .animate-marquee-2 {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeRtl 36s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee-1,
+        .marquee-container:hover .animate-marquee-2 {
+            animation-play-state: paused;
+        }
+
+        /* بطاقة الشعار التوليدي المتلألئ */
+        
+       
+       
+       
+       
+       
+       
+       
+       
+   
+
+          /* تنسيق حقل الإحصاء النشط */
+        .active-input {
+            border-color: #f97316 !important;
+            background-color: #271710 !important;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25) !important;
+        }
+
+        .key-btn, .calc-btn {
+            transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .key-btn:active, .calc-btn:active {
+            transform: scale(0.94);
+        }
+
+        .math-ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .calc-screen-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+        .calc-screen-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+
+        /* تنسيقات ساعة الأطفال التفاعلية */
+        .kids-clock-section {
+            font-family: 'Fredoka', 'Cairo', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .clock-wrapper {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            touch-action: none;
+        }
+        @media (min-width: 480px) {
+            .clock-wrapper { width: 290px; height: 290px; }
+        }
+        .clock-face {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fffdf7;
+            border: 10px solid #0284c7;
+            box-shadow: inset 0 0 18px rgba(2, 132, 199, 0.14), 0 10px 25px rgba(2, 132, 199, 0.35), 0 0 0 4px #7dd3fc;
+            position: relative;
+        }
+        .hour-number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            padding: 20px;
+            pointer-events: none;
+        }
+        @media (min-width: 480px) {
+            .hour-number { font-size: 1.7rem; padding: 22px; }
+        }
+        .hour-number span { display: inline-block; }
+        .minute-helper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 3px;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .minute-helper span {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #2563eb;
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 9999px;
+            padding: 0 4px;
+            line-height: 1.2;
+        }
+        .tick {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .tick::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 5px;
+            background: #94a3b8;
+            border-radius: 2px;
+        }
+        .tick.major::after {
+            width: 3px;
+            height: 9px;
+            background: #0284c7;
+        }
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            border-radius: 9999px;
+            cursor: grab;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hand:active, .hand.dragging { cursor: grabbing; transition: none; }
+        .hour-hand {
+            width: 12px;
+            height: 27%;
+            background: linear-gradient(to top, #dc2626, #ef4444);
+            margin-left: -6px;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+            border: 2px solid #ffffff;
+        }
+        .minute-hand {
+            width: 9px;
+            height: 38%;
+            background: linear-gradient(to top, #1d4ed8, #2563eb);
+            margin-left: -4.5px;
+            z-index: 12;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+            border: 2px solid #ffffff;
+        }
+        .hand::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            bottom: 0;
+            left: -18px;
+            right: -18px;
+        }
+        .center-cap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            transform: translate(-50%, -50%);
+            background: #f59e0b;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            z-index: 20;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+        .btn-push {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.25);
+        }
+        .btn-push:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-cosmic-math selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- خلفية المعادلات والرموز العائمة -->
+    <div class="math-symbols-bg" id="mathBg"></div>
+
+    <!-- 1. الشريط العلوي: تبديل اللغات + عداد الزوار المباشر -->
+    <div class="relative z-30 w-full flex flex-wrap justify-between items-center gap-2 px-4 py-2.5 bg-slate-950/95 border-b border-amber-500/30">
+        <div class="flex items-center gap-2">
+            <select id="maltLangSelect" onchange="changeLanguage(this.value)" class="bg-slate-900 text-amber-400 border border-amber-500/40 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold outline-none cursor-pointer shadow-md hover:border-amber-400 transition">
+                <option value="ar" selected>🇪🇬 العربية - Arabic - Arabe</option>
+                <option value="en">🇬🇧 English - English - Anglais</option>
+                <option value="fr">🇫🇷 Français - French - Français</option>
+            </select>
+            <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-sky-500/10 text-sky-400 border border-sky-500/30 px-2.5 py-1 rounded-lg font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> AI &amp; GEOGEBRA POWERED
+            </span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-slate-900/90 px-3.5 py-1.5 rounded-xl border border-amber-500/30 text-xs sm:text-sm">
+            <i class="fa-solid fa-users text-amber-400"></i>
+            <span class="text-amber-400 font-bold" data-i18n="visitorsLabel">إجمالي زوار الموقع:</span>
+            <span id="visitor-count" class="text-white font-mono font-extrabold bg-amber-500/20 px-2 py-0.5 rounded text-amber-300">1,251</span>
+        </div>
+    </div>
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- 2. شريطان إخباريان متطوران (Dual Marquee Tickers) -->
+    <div class="relative z-20 w-full bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 text-white border-b border-cyan-500/30 overflow-hidden py-2">
+        <div class="marquee-container relative flex items-center h-6">
+            <div class="animate-marquee-1 text-xs sm:text-sm font-bold tracking-wide flex items-center gap-10">
+                <span class="text-amber-300">✨ مع تحياتي الأستاذ محمد عبدالمنعم الملط - معلم خبير الرياضيات - خبير الذكاء الاصطناعي - حفيد أينشتاين ✨</span>
+                <span class="text-cyan-300 font-mono">⚡ [ ACADEMY OF EL-MALT • MATHEMATICS &amp; AI ] ⚡</span>
+                <span class="text-emerald-300">✨ مع تحياتي الأستاذ محمد عبدالمنعم الملط - معلم خبير الرياضيات - خبير الذكاء الاصطناعي - حفيد أينشتاين ✨</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="relative z-20 w-full bg-slate-900/90 text-slate-200 border-b border-amber-500/25 overflow-hidden py-1.5">
+        <div class="marquee-container relative flex items-center h-6">
+            <div class="animate-marquee-2 text-xs sm:text-sm font-semibold flex items-center gap-12">
+                <span class="text-sky-300">🌌 «الرياضيات لغة استخدمها الله لكتابة الكون» — جاليليو جاليلي</span>
+                <span class="text-amber-300">🧠 «التفكير الرياضي ليس مجرد أرقام، بل هو تنظيم للعقل وحل للمشكلات»</span>
+                <span class="text-fuchsia-300 font-mono">∞ e^(iπ) + 1 = 0 • φ = 1.6180339887...</span>
+                <span class="text-sky-300">🌌 «الرياضيات لغة استخدمها الله لكتابة الكون»</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. الساعة الرقمية والتاريخ المباشر -->
+    <header class="relative z-20 w-full py-3 px-4 flex justify-center items-center bg-slate-950/60 backdrop-blur-md border-b border-white/10">
+        <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-5 bg-slate-900/85 px-6 py-2 rounded-2xl border border-sky-500/30 shadow-[0_0_25px_rgba(56,189,248,0.15)]">
+            <div class="flex items-center gap-2 math-ltr">
+                <i class="fa-regular fa-clock text-sky-400 text-sm"></i>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="hours">12</span>
+                <span class="font-orbitron text-lg text-rose-500 animate-pulse">:</span>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="minutes">00</span>
+                <span class="font-orbitron text-lg text-rose-500 animate-pulse">:</span>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="seconds">00</span>
+                <span class="font-orbitron text-[11px] font-bold px-2 py-0.5 bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded" id="period">AM</span>
+            </div>
+            <span class="hidden sm:inline text-slate-700">|</span>
+            <div class="font-roboto text-xs font-medium text-slate-300 tracking-wider math-ltr" id="date-latin">Loading Date...</div>
+        </div>
+    </header>
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكاديمية الملط | امتحان رياضيات شامل - الصف الأول الثانوي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,Arial,sans-serif;background:linear-gradient(135deg,#0f172a,#312e81,#7c2d12);min-height:100vh;padding:14px;color:#0f172a}
+.wrap{max-width:980px;margin:auto;background:rgba(255,255,255,.96);border-radius:28px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.45)}
+header{background:linear-gradient(135deg,#111827,#4338ca,#b45309);color:#fff;text-align:center;padding:24px 14px}
+header h1{margin:4px 0;font-size:clamp(24px,5vw,40px);font-weight:900}header p{margin:0;color:#fde68a;font-weight:800}
+main{padding:22px}.hidden{display:none!important}
+input{width:100%;padding:15px;border:2px solid #cbd5e1;border-radius:16px;font:inherit;font-weight:800;font-size:18px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:900;border-radius:16px;padding:14px 24px;background:linear-gradient(135deg,#f59e0b,#ef4444,#7c3aed);color:#fff;font-size:19px;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+.btn2{background:#e2e8f0;color:#111827;box-shadow:none}.btn3{background:linear-gradient(135deg,#059669,#16a34a)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.card{background:#eef2ff;border:2px solid #c7d2fe;border-radius:18px;padding:16px;text-align:center;font-weight:900}.card b{display:block;font-size:30px;color:#4338ca}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:900;margin-bottom:10px}
+.bar{height:14px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:20px}.bar div{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#22c55e);transition:.3s}
+.badge{display:inline-block;background:#fef3c7;border:2px solid #f59e0b;padding:4px 14px;border-radius:99px;font-weight:900}
+#qtext{font-size:clamp(20px,4vw,27px);font-weight:900;line-height:2.15;margin:16px 0}
+.opt{display:block;width:100%;text-align:right;margin:12px 0;padding:16px 18px;border:3px solid #cbd5e1;border-radius:18px;background:#fff;font:inherit;font-size:20px;font-weight:900;cursor:pointer;line-height:2}
+.opt:hover{border-color:#7c3aed;background:#f5f3ff}.opt.sel{border-color:#16a34a;background:#dcfce7}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}.grid button{padding:11px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font:inherit;font-weight:900;cursor:pointer}.grid button.cur{background:#4338ca;color:#fff}.grid button.done{background:#22c55e;color:#fff}
+.review{border:3px solid #cbd5e1;border-radius:20px;padding:18px;margin:16px 0;line-height:2.1;font-size:18px}.ok{border-color:#22c55e;background:#f0fdf4}.bad{border-color:#ef4444;background:#fef2f2}
+.score{text-align:center;background:linear-gradient(135deg,#111827,#4338ca);color:#fff;border-radius:24px;padding:26px}.score b{font-size:54px;color:#facc15}
+footer{text-align:center;padding:16px;background:#f1f5f9;font-weight:900}
+/* الصيغ من اليسار لليمين وشرطة الكسر الممتدة */
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Times New Roman",serif;font-style:italic;font-weight:700;font-size:1.12em;padding:0 3px}
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:2px 5px;line-height:1.25}
+.frac>.num{border-bottom:3px solid currentColor;padding:0 10px}.frac>.den{padding:0 10px}
+.sqrt{border-top:3px solid currentColor;padding:0 5px}.oline{border-top:3px solid currentColor;padding:0 3px}
+.opt.correct{border-color:#16a34a!important;background:#bbf7d0!important}
+.opt.wrong{border-color:#dc2626!important;background:#fecaca!important}
+#feedback{margin:16px 0;padding:18px;border-radius:20px;border:3px solid #cbd5e1;font-size:19px;font-weight:800;line-height:2.1}
+#feedback.ok{border-color:#16a34a;background:#f0fdf4}#feedback.bad{border-color:#dc2626;background:#fef2f2}#feedback.none{border-color:#f59e0b;background:#fffbeb}
+@media(max-width:600px){main{padding:14px}.cards{grid-template-columns:1fr 1fr 1fr}.grid{grid-template-columns:repeat(6,1fr)}}
+</style></head><body>
+<section class="wrap">
+<header><div>🏆 أكاديمية الملط 🏆</div><h1>امتحان الرياضيات الشامل</h1><p>الصف الأول الثانوي - الفصل الدراسي الأول<br>الجبر • حساب المثلثات • الهندسة المستوية</p></header>
+<main>
+<div id="start">
+<h2 style="text-align:center">مستعد لاختبار مستواك في الرياضيات؟ 🚀</h2>
+<div class="cards"><div class="card"><b>18</b>سؤال</div><div class="card"><b>45</b>دقيقة</div><div class="card"><b>3</b>فروع</div></div>
+<label><b>اسم الطالب</b></label><input id="name" placeholder="اكتب اسمك هنا">
+<p style="font-weight:800;text-align:center">جميع الصيغ الرياضية من اليسار إلى اليمين، وشرطة الكسر أفقية ممتدة تغطي البسط والمقام.</p>
+<div style="text-align:center"><button class="btn" onclick="startExam()">ابدأ الامتحان الآن ▶</button></div>
+</div>
+
+<div id="exam" class="hidden">
+<div class="top"><span>السؤال <span id="qn">1</span> من 18</span><span id="timer" dir="ltr">45:00</span><span>تمت الإجابة: <span id="ans">0</span>/18</span></div>
+<div class="bar"><div id="prog"></div></div>
+<span class="badge" id="branch"></span>
+<div id="qtext"></div><div id="fig" style="text-align:center;margin:10px 0"></div><div id="opts"></div>
+<div style="text-align:center;margin:18px 0"><button class="btn btn3" onclick="verify()">✔ تحقق من الإجابة</button></div>
+<div id="feedback" class="hidden"></div>
+<div class="grid" id="grid"></div>
+<div class="nav"><button class="btn btn2" onclick="move(-1)">السابق</button>
+<button class="btn" id="next" onclick="move(1)">التالي</button>
+<button class="btn btn3" onclick="finish()">تسليم الامتحان ✅</button></div>
+</div>
+
+<div id="result" class="hidden">
+<div class="score"><h2 id="greet"></h2><b id="pct"></b><div id="frac" dir="ltr" style="font-size:24px;font-weight:900"></div><p id="grade"></p></div>
+<div class="nav"><button class="btn" onclick="showReview(false)">كل الأسئلة</button><button class="btn" onclick="showReview(true)">الأخطاء فقط</button><button class="btn btn3" onclick="location.reload()">إعادة الامتحان 🔄</button></div>
+<div id="review"></div>
+</div>
+</main>
+<footer>أكاديمية الملط للرياضيات © أ. محمد عبدالمنعم الملط</footer>
+</section>
+<script>
+var Q=[
+["الجبر","أوجد أبسط صورة للمقدار: $i^{43}+i^{-18}$ حيث $i^2=-1$",["$-i-1$","$i-1$","$-i+1$","$0$"],0,"$i^{43}=i^3=-i$ ، $i^{-18}=i^2=-1$ إذن الناتج $-i-1$."],
+["الجبر","إذا كان جذرا المعادلة $x^2-6x+k=0$ حقيقيين متساويين فإن $k=$",["$6$","$9$","$-9$","$36$"],1,"المميز $\\Delta=b^2-4ac=0$ إذن $36-4k=0$ ومنها $k=9$."],
+["الجبر","إذا كان أحد جذري المعادلة $2x^2+(k-3)x-5=0$ معكوساً جمعياً للآخر فإن $k=$",["$-3$","$0$","$3$","$5$"],2,"معامل $x$ يساوي صفراً: $k-3=0$ إذن $k=3$."],
+["الجبر","إذا كان $L,M$ جذري المعادلة $x^2-5x+3=0$ فإن $L^2+M^2=$",["$19$","$25$","$31$","$13$"],0,"$L+M=5$ ، $LM=3$ إذن $L^2+M^2=(L+M)^2-2LM=25-6=19$."],
+["الجبر","الدالة $f(x)=-x^2+4x-4$ سالبة لجميع $x$ ما عدا عندما $x=$",["$-2$","$2$","$4$","$0$"],1,"$-x^2+4x-4=-(x-2)^2$ وتساوي صفراً عند $x=2$."],
+["الجبر","مجموعة حل المتباينة $x^2-5x-6\\le0$ هي",["$[-1,6]$","$(-1,6)$","$\\mathbb{R}-[-1,6]$","$\\mathbb{R}-(-1,6)$"],0,"$(x-6)(x+1)\\le0$ إذن الحل $[-1,6]$."],
+["حساب المثلثات","الزاوية $-850^\\circ$ تقع في الربع",["الأول","الثاني","الثالث","الرابع"],2,"$-850^\\circ+1080^\\circ=230^\\circ$ وهي في الربع الثالث."],
+["حساب المثلثات","قوس طوله $6\\pi\\text{ cm}$ يقابل زاوية مركزية $120^\\circ$ فإن نصف القطر يساوي",["$6\\text{ cm}$","$9\\text{ cm}$","$12\\text{ cm}$","$18\\text{ cm}$"],1,"$\\theta=\\frac{2\\pi}{3}$ ، $r=\\frac{L}{\\theta}=\\frac{6\\pi}{\\frac{2\\pi}{3}}=9\\text{ cm}$."],
+["حساب المثلثات","إذا قطع الضلع النهائي لزاوية $\\theta$ دائرة الوحدة في $(-\\frac{3}{5},y)$ حيث $y>0$ فإن $\\sec\\theta+\\tan\\theta=$",["$-3$","$3$","$-\\frac{1}{3}$","$\\frac{1}{3}$"],0,"$y=\\frac{4}{5}$ ، $\\sec\\theta=-\\frac{5}{3}$ ، $\\tan\\theta=-\\frac{4}{3}$ والمجموع $-3$."],
+["حساب المثلثات","إذا كان $\\sin(2\\theta+15^\\circ)=\\cos(\\theta+30^\\circ)$ فإن $\\theta=$",["$15^\\circ$","$20^\\circ$","$25^\\circ$","$30^\\circ$"],0,"مجموع الزاويتين $90^\\circ$: $3\\theta+45^\\circ=90^\\circ$ إذن $\\theta=15^\\circ$."],
+["حساب المثلثات","أبسط صورة: $\\sin(180^\\circ-\\theta)\\csc\\theta+\\cos(270^\\circ+\\theta)\\sec(90^\\circ-\\theta)$ هي",["$0$","$1$","$2$","$-1$"],2,"الحد الأول $1$ والحد الثاني $1$ إذن الناتج $2$."],
+["حساب المثلثات","مدى الدالة $f(\\theta)=3\\cos(2\\theta)$ هو",["$[-1,1]$","$[-2,2]$","$[-3,3]$","$[0,3]$"],2,"المدى $[-|3|,|3|]=[-3,3]$."],
+["الهندسة المستوية","مضلعان متشابهان النسبة بين محيطيهما $3:5$ ومساحة الأصغر $36\\text{ cm}^2$ فإن مساحة الأكبر",["$60\\text{ cm}^2$","$100\\text{ cm}^2$","$90\\text{ cm}^2$","$120\\text{ cm}^2$"],1,"$\\frac{36}{A}=\\left(\\frac{3}{5}\\right)^2=\\frac{9}{25}$ إذن $A=100\\text{ cm}^2$."],
+["الهندسة المستوية","في $\\triangle ABC$ إذا كان $\\overline{DE}\\parallel\\overline{BC}$ و $AD=4$ ، $DB=6$ ، $AE=6$ فإن $EC=$",["$4\\text{ cm}$","$8\\text{ cm}$","$9\\text{ cm}$","$10\\text{ cm}$"],2,"$\\frac{AD}{DB}=\\frac{AE}{EC}$ أي $\\frac{4}{6}=\\frac{6}{EC}$ إذن $EC=9\\text{ cm}$."],
+["الهندسة المستوية","وتران متقاطعان داخل دائرة: $AE=4$ ، $EB=9$ ، $CE=6$ فإن $ED=$",["$5\\text{ cm}$","$6\\text{ cm}$","$7\\text{ cm}$","$12\\text{ cm}$"],1,"$AE\\times EB=CE\\times ED$ أي $4\\times9=6\\times ED$ إذن $ED=6\\text{ cm}$."],
+["الهندسة المستوية","مماس $\\overline{AB}$ وقاطع $\\overline{ACD}$ حيث $AC=4$ ، $CD=5$ فإن $AB=$",["$6\\text{ cm}$","$9\\text{ cm}$","$20\\text{ cm}$","$4.5\\text{ cm}$"],0,"$(AB)^2=AC\\times AD=4\\times9=36$ إذن $AB=\\sqrt{36}=6\\text{ cm}$."],
+["الهندسة المستوية","إذا نصف $\\overrightarrow{AD}$ زاوية $A$ في المثلث وكان $AB=8$ ، $AC=12$ ، $BD=6$ فإن $DC=$",["$4\\text{ cm}$","$8\\text{ cm}$","$9\\text{ cm}$","$10\\text{ cm}$"],2,"$\\frac{AB}{AC}=\\frac{BD}{DC}$ أي $\\frac{8}{12}=\\frac{6}{DC}$ إذن $DC=9\\text{ cm}$."],
+["الهندسة المستوية","إذا كانت قوة النقطة $A$ بالنسبة لدائرة نصف قطرها $5\\text{ cm}$ تساوي $11$ فإن بعدها عن المركز",["$4\\text{ cm}$","$6\\text{ cm}$","$16\\text{ cm}$","$36\\text{ cm}$"],1,"$11=(AM)^2-5^2$ إذن $(AM)^2=36$ ومنها $AM=6\\text{ cm}$."]
+];
+var cur=0,answers=new Array(Q.length).fill(null),checked=new Array(Q.length).fill(false),order=[],secs=2700,timer=null,student="";
+function M(s){s=String(s);
+ return s.replace(/\$([^$]+)\$/g,function(_,x){var prev;
+  do{prev=x;
+   x=x.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+   x=x.replace(/\\sqrt\{([^{}]+)\}/g,'√<span class="sqrt">$1</span>');
+   x=x.replace(/\\overline\{([^{}]+)\}/g,'<span class="oline">$1</span>');
+   x=x.replace(/\\overrightarrow\{([^{}]+)\}/g,'<span class="oline">$1→</span>');
+  }while(x!==prev);
+  x=x.replace(/\^\{([^}]+)\}/g,'<sup>$1</sup>').replace(/\^(-?\d+)/g,'<sup>$1</sup>');
+  x=x.replace(/\\text\{([^}]*)\}/g,'$1').replace(/\\mathbb\{R\}/g,'ℝ')
+     .replace(/\\Delta/g,'Δ').replace(/\\theta/g,'θ').replace(/\\pi/g,'π')
+     .replace(/\\triangle/g,'△').replace(/\\angle/g,'∠').replace(/\\parallel/g,'∥')
+     .replace(/\\times/g,'×').replace(/\\le/g,'≤').replace(/\\ge/g,'≥').replace(/\\circ/g,'°')
+     .replace(/\\left|\\right/g,'').replace(/\\/g,'');
+  return '<bdi class="math" dir="ltr">'+x+'</bdi>';});}
+function render(el){}
+function verify(){checked[cur]=true;show(cur);}
+function feedbackHTML(i){var q=Q[i],a=answers[i];
+ var head=a===null?'⚠️ لم يتم الإدخال':(a===q[3]?'✅ إجابة صحيحة، أحسنت يا بطل!':'❌ إجابة خاطئة');
+ return '<div style="font-size:23px">'+head+'</div>'
+  +(a===null?'':'<b>إجابتك:</b> '+M(q[2][a])+'<br>')
+  +'<b>الإجابة الصحيحة:</b> '+M(q[2][q[3]])
+  +'<hr><b>📘 الحل النموذجي خطوة بخطوة:</b><br>'+M(q[4]);}
+
+function svg(inner){return '<svg viewBox="0 0 360 240" style="width:min(100%,460px);height:auto;background:#fff;border:3px solid #f59e0b;border-radius:20px" font-family="Times New Roman" font-size="19" font-weight="bold" fill="#111827"><rect x=\"0\" y=\"0\" width=\"360\" height=\"240\" fill=\"#ffffff\"/>'+inner+'</svg>';}
+function pt(x,y,t,dx,dy){return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="#dc2626"/><text x="'+(x+(dx||8))+'" y="'+(y+(dy||-8))+'" fill="#b91c1c" font-size="25" stroke="#ffffff" stroke-width="4" paint-order="stroke">'+t+'</text>';}
+var FIG={};
+FIG[4]=svg('<line x1="30" y1="60" x2="330" y2="60" stroke="#94a3b8"/><line x1="180" y1="15" x2="180" y2="225" stroke="#94a3b8"/><path d="M70 215 Q180 35 290 215" fill="none" stroke="#7c3aed" stroke-width="5"/><circle cx="180" cy="60" r="6" fill="#dc2626"/><text x="190" y="55">x = 2</text><text x="285" y="45">y</text><text x="320" y="85">x</text>');
+FIG[5]=svg('<line x1="25" y1="170" x2="335" y2="170" stroke="#94a3b8"/><path d="M55 35 Q180 285 305 35" fill="none" stroke="#7c3aed" stroke-width="5"/><circle cx="105" cy="170" r="6" fill="#dc2626"/><circle cx="255" cy="170" r="6" fill="#dc2626"/><text x="88" y="200">-1</text><text x="248" y="200">6</text><rect x="105" y="165" width="150" height="10" fill="#22c55e" opacity=".7"/>');
+FIG[6]=svg('<circle cx="180" cy="120" r="88" fill="#eef2ff" stroke="#4338ca" stroke-width="4"/><line x1="70" y1="120" x2="290" y2="120" stroke="#94a3b8"/><line x1="180" y1="20" x2="180" y2="220" stroke="#94a3b8"/><line x1="180" y1="120" x2="123" y2="187" stroke="#dc2626" stroke-width="5"/><text x="235" y="75">I</text><text x="105" y="75">II</text><text x="100" y="185">III</text><text x="235" y="185">IV</text><text x="82" y="215">230°</text>');
+FIG[7]=svg('<path d="M180 205 L75 80 A145 145 0 0 1 285 80 Z" fill="#fef3c7" stroke="#b45309" stroke-width="4"/><path d="M75 80 A145 145 0 0 1 285 80" fill="none" stroke="#dc2626" stroke-width="7"/>'+pt(180,205,'O',8,18)+'<text x="145" y="165">r = ?</text><text x="150" y="55">L = 6π cm</text><text x="150" y="120">120°</text>');
+FIG[8]=svg('<circle cx="180" cy="120" r="90" fill="#eef2ff" stroke="#4338ca" stroke-width="4"/><line x1="70" y1="120" x2="290" y2="120" stroke="#94a3b8"/><line x1="180" y1="20" x2="180" y2="220" stroke="#94a3b8"/><line x1="180" y1="120" x2="126" y2="48" stroke="#dc2626" stroke-width="5"/><line x1="126" y1="48" x2="126" y2="120" stroke="#16a34a" stroke-dasharray="6"/><line x1="126" y1="48" x2="180" y2="48" stroke="#16a34a" stroke-dasharray="6"/>'+pt(126,48,'(-3/5 , y)',-105,-12)+'<text x="190" y="115">θ</text>');
+FIG[9]=svg('<path d="M70 200 L290 200 L70 55 Z" fill="#eef2ff" stroke="#4338ca" stroke-width="5"/><rect x="70" y="178" width="22" height="22" fill="none" stroke="#dc2626" stroke-width="3"/><text x="95" y="190">2θ+15°</text><text x="82" y="95">θ+30°</text>');
+FIG[10]=svg('<circle cx="180" cy="120" r="88" fill="#eef2ff" stroke="#4338ca" stroke-width="4"/><line x1="70" y1="120" x2="290" y2="120" stroke="#94a3b8"/><line x1="180" y1="20" x2="180" y2="220" stroke="#94a3b8"/><line x1="180" y1="120" x2="250" y2="65" stroke="#dc2626" stroke-width="5"/><text x="205" y="55">180°-θ</text><text x="105" y="215">270°+θ</text>');
+FIG[11]=svg('<line x1="30" y1="120" x2="335" y2="120" stroke="#94a3b8"/><line x1="55" y1="15" x2="55" y2="225" stroke="#94a3b8"/><path d="M55 45 Q115 45 145 120 T235 195 T325 45" fill="none" stroke="#7c3aed" stroke-width="5"/><line x1="30" y1="45" x2="335" y2="45" stroke="#16a34a" stroke-dasharray="7"/><line x1="30" y1="195" x2="335" y2="195" stroke="#dc2626" stroke-dasharray="7"/><text x="300" y="38">3</text><text x="292" y="218">-3</text><text x="150" y="30">y = 3 cos 2θ</text>');
+FIG[12]=svg('<path d="M45 190 L95 70 L150 190 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><path d="M185 205 L270 35 L335 205 Z" fill="#fef3c7" stroke="#b45309" stroke-width="4"/><text x="62" y="220">36 cm²</text><text x="235" y="228">? cm²</text><text x="70" y="55">3</text><text x="262" y="25">5</text>');
+FIG[13]=svg('<path d="M180 30 L55 210 L305 210 Z" fill="#eef2ff" stroke="#4338ca" stroke-width="5"/><line x1="130" y1="102" x2="230" y2="102" stroke="#dc2626" stroke-width="5"/>'+pt(180,30,'A',-6,-10)+pt(130,102,'D',-24,0)+pt(230,102,'E',10,0)+pt(55,210,'B',-22,8)+pt(305,210,'C',10,8)+'<text x="82" y="82">4</text><text x="62" y="165">6</text><text x="245" y="82">6</text><text x="262" y="165">EC = ?</text>');
+FIG[14]=svg('<circle cx="180" cy="120" r="92" fill="#eef2ff" stroke="#4338ca" stroke-width="4"/><line x1="105" y1="55" x2="255" y2="185" stroke="#dc2626" stroke-width="4"/><line x1="255" y1="55" x2="105" y2="185" stroke="#16a34a" stroke-width="4"/>'+pt(105,55,'A',-22,-8)+pt(255,185,'B',10,8)+pt(255,55,'C',10,-8)+pt(105,185,'D',-24,10)+pt(180,120,'E',8,-8)+'<text x="118" y="78">4</text><text x="212" y="168">9</text><text x="218" y="78">6</text>');
+FIG[15]=svg('<circle cx="235" cy="115" r="82" fill="#eef2ff" stroke="#4338ca" stroke-width="4"/><line x1="55" y1="200" x2="173" y2="62" stroke="#dc2626" stroke-width="6"/><line x1="55" y1="200" x2="302" y2="162" stroke="#16a34a" stroke-width="6"/><circle cx="55" cy="200" r="7" fill="#dc2626"/><circle cx="173" cy="62" r="7" fill="#dc2626"/><circle cx="185" cy="180" r="7" fill="#16a34a"/><circle cx="302" cy="162" r="7" fill="#16a34a"/><text x="28" y="228" fill="#dc2626" font-size="24">A</text><text x="165" y="48" fill="#dc2626" font-size="24">B</text><text x="177" y="210" fill="#16a34a" font-size="24">C</text><text x="312" y="168" fill="#16a34a" font-size="24">D</text><text x="18" y="105" fill="#dc2626" font-size="21">مماس AB = ?</text><text x="70" y="232" fill="#16a34a" font-size="20">AC = 4</text><text x="203" y="232" fill="#16a34a" font-size="20">CD = 5</text><text x="150" y="24" fill="#16a34a" font-size="20">قاطع ACD</text>');
+FIG[16]=svg('<path d="M135 40 L45 200 L320 200 Z" fill="#eef2ff" stroke="#4338ca" stroke-width="5"/><line x1="135" y1="40" x2="155" y2="200" stroke="#dc2626" stroke-width="6"/><path d="M118 72 A38 38 0 0 0 140 78" fill="none" stroke="#16a34a" stroke-width="4"/><path d="M140 78 A38 38 0 0 0 162 70" fill="none" stroke="#16a34a" stroke-width="4"/>'+pt(135,40,'A',-8,-12)+pt(45,200,'B',-26,10)+pt(320,200,'C',10,10)+pt(155,200,'D',-8,26)+'<text x="38" y="118" fill="#4338ca" font-size="21">AB = 8</text><text x="248" y="112" fill="#4338ca" font-size="21">AC = 12</text><text x="72" y="188" fill="#b45309" font-size="20">BD = 6</text><text x="205" y="188" fill="#dc2626" font-size="20">DC = ?</text><text x="158" y="122" fill="#dc2626" font-size="19">AD منصف ∠A</text>');
+FIG[17]=svg('<circle cx="225" cy="120" r="82" fill="#eef2ff" stroke="#4338ca" stroke-width="4"/><line x1="55" y1="120" x2="225" y2="120" stroke="#dc2626" stroke-width="5"/><line x1="225" y1="120" x2="285" y2="65" stroke="#16a34a" stroke-width="4"/>'+pt(55,120,'A',-24,5)+pt(225,120,'M',-6,26)+'<text x="105" y="105">AM = ?</text><text x="245" y="82">r = 5</text>');
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startExam(){student=document.getElementById("name").value.trim()||"طالب أكاديمية الملط";
+ order=Q.map(function(q){return shuffle([0,1,2,3]);});
+ document.getElementById("start").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");
+ buildGrid();show(0);
+ timer=setInterval(function(){secs--;var m=Math.floor(secs/60),s=secs%60;document.getElementById("timer").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;if(secs<=0)finish();},1000);}
+function buildGrid(){var g=document.getElementById("grid");g.innerHTML="";Q.forEach(function(_,i){var b=document.createElement("button");b.textContent=i+1;b.id="g"+i;b.onclick=function(){show(i)};g.appendChild(b);});}
+function show(i){cur=i;var q=Q[i];document.getElementById("qn").textContent=i+1;document.getElementById("branch").textContent=q[0];
+ document.getElementById("qtext").innerHTML=M(q[1]);document.getElementById("fig").innerHTML=FIG[i]||"";
+ document.getElementById("ans").textContent=answers.filter(function(a){return a!==null}).length;
+ document.getElementById("prog").style.width=((i+1)/Q.length*100)+"%";
+ var box=document.getElementById("opts");box.innerHTML="";var letters=["أ","ب","ج","د"];
+ order[i].forEach(function(oi,pos){var b=document.createElement("button");
+  b.className="opt"+(answers[i]===oi?" sel":"")+(checked[i]&&oi===q[3]?" correct":"")+(checked[i]&&answers[i]===oi&&oi!==q[3]?" wrong":"");
+  b.innerHTML="("+letters[pos]+") &nbsp; "+M(q[2][oi]);
+  b.onclick=function(){answers[i]=oi;checked[i]=false;show(i);};box.appendChild(b);});
+ Q.forEach(function(_,j){document.getElementById("g"+j).className=j===cur?"cur":(answers[j]!==null?"done":"");});
+ document.getElementById("next").textContent=i===Q.length-1?"آخر سؤال":"التالي";
+ var fb=document.getElementById("feedback");
+ if(checked[i]){fb.className=answers[i]===null?"none":(answers[i]===q[3]?"ok":"bad");fb.innerHTML=feedbackHTML(i);}
+ else{fb.className="hidden";fb.innerHTML="";}
+ render(document.getElementById("exam"));}
+function move(d){var n=cur+d;if(n>=0&&n<Q.length)show(n);}
+function finish(){clearInterval(timer);document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.remove("hidden");
+ var c=0;Q.forEach(function(q,i){if(answers[i]===q[3])c++;});
+ var p=Math.round(c/Q.length*100);
+ document.getElementById("greet").textContent="نتيجة الطالب: "+student;
+ document.getElementById("pct").textContent=p+"%";
+ document.getElementById("frac").textContent=c+" / "+Q.length;
+ document.getElementById("grade").textContent=p>=90?"التقدير: ممتاز 🏆":p>=80?"التقدير: جيد جداً 🌟":p>=65?"التقدير: جيد 👍":p>=50?"التقدير: مقبول 📚":"راجع الحلول وحاول مرة أخرى 💪";
+ showReview(false);window.scrollTo(0,0);}
+function showReview(onlyWrong){var box=document.getElementById("review");box.innerHTML="";
+ Q.forEach(function(q,i){var ok=answers[i]===q[3];if(onlyWrong&&ok)return;
+  var d=document.createElement("div");d.className="review "+(ok?"ok":"bad");
+  d.innerHTML="<b>السؤال "+(i+1)+" - "+q[0]+" "+(ok?"✅ صح":"❌ خطأ")+"</b><br>"+M(q[1])+"<br><b>إجابتك:</b> "+(answers[i]===null?"لم يتم الإدخال":M(q[2][answers[i]]))+"<br><b>الإجابة الصحيحة:</b> "+M(q[2][q[3]])+"<br><b>الحل النموذجي:</b> "+M(q[4]);
+  box.appendChild(d);});
+ if(!box.innerHTML)box.innerHTML='<div class="review ok">ممتاز! لا توجد أخطاء 🏆</div>';
+ render(box);}
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
